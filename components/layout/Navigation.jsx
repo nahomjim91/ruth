@@ -52,7 +52,7 @@ const Navigation = () => {
         initial="hidden"
         animate="visible"
         variants={fadeOnly}
-        className="fixed top-0 left-0 right-0 z-50 "
+        className="fixed top-0 left-0 right-0 z-50 bg-ivory "
       >
         <nav className="luxury-container py-6 md:py-8">
           {/* Mobile Layout */}
