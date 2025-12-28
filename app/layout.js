@@ -1,14 +1,50 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Configure Rhiffiral Serif (for logo and headers)
+const rhiffiralSerif = localFont({
+  src: [
+    {
+      path: "./fonts/RhiffiralRegular.otf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-rhiffiral",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Configure Helvetica Now Display (for body text)
+const helveticaNow = localFont({
+  src: [
+    {
+      path: "./fonts/HelveticaNowDisplayThin.otf",
+      weight: "100",
+      style: "normal",
+    },
+    {
+      path: "./fonts/HelveticaNowDisplayLight.otf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "./fonts/HelveticaNowDisplay.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/HelveticaNowDisplayMedium.otf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/HelveticaNowDisplayBold.otf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-helvetica",
+  display: "swap",
 });
 
 export const metadata = {
@@ -19,11 +55,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${rhiffiralSerif.variable} ${helveticaNow.variable}`}>
         {children}
       </body>
     </html>
   );
 }
+
+// GLOBALS.CSS
