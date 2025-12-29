@@ -1,3 +1,4 @@
+
 import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "@/components/layout/Navigation";
@@ -63,5 +64,3 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-
-// GLOBALS.CSS

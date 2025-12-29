@@ -2,37 +2,8 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { imageReveal, transitions , fadeUp ,pageFade , staggerContainer } from '@/lib/motion-variants';
 
-// Motion variants from RUTH brand guidelines
-const transitions = {
-  page: { duration: 0.8, ease: "easeOut" },
-  section: { duration: 0.6, ease: "easeOut" },
-  subtle: { duration: 0.45, ease: "easeOut" },
-};
-
-const pageFade = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1 },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const imageReveal = {
-  hidden: { opacity: 0, scale: 1.03 },
-  visible: { opacity: 1, scale: 1 },
-};
-
-const staggerContainer = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
 
 const HeroSection = () => {
   return (
