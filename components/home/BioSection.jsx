@@ -11,28 +11,33 @@ import Image from "next/image";
 
 const BioSection = () => {
   return (
-    <section className=" py-16 md:py-24 lg:py-32">
+    <section className=" py-16 md:py-20 lg:py-24">
       <div className="luxury-container">
         {/* Mobile Layout */}
         <div className="md:hidden space-y-10">
           {/* Heading */}
-          <motion.h2
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={fadeUp}
-            transition={transitions.section}
-            className="font-serif text-4xl leading-tight tracking-wide text-center px-4"
-          >
-            TIMELESS BEAUTY,
-            <br />
-            LUXURIOUSLY CRAFTED.
-            <br />
-            HAIR THAT INSPIRES
-            <br />
-            CONFIDENCE AND ELEGANCE.
-          </motion.h2>
-
+          <div className="space-y-2">
+            <motion.h2
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={fadeUp}
+              transition={transitions.section}
+              className="font-serif text-4xl leading-tight tracking-wider text-center px-4"
+            >
+              TIMELESS BEAUTY,
+            </motion.h2>
+            <motion.h3
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={fadeUp}
+              transition={transitions.section}
+              className="font-serif text-xl leading-tight tracking- text-center px-4"
+            >
+              Luxury human hair, crafted with intention.
+            </motion.h3>
+          </div>
           {/* Image */}
           <motion.div
             initial="hidden"
@@ -82,21 +87,20 @@ const BioSection = () => {
             transition={transitions.section}
             className="space-y-6 px-4"
           >
-            <h3 className="font-serif text-xl tracking-widest text-[#2b2b2b] uppercase">
+            <h3 className="font-serif text-xl tracking-widest  uppercase">
               About the Brand
             </h3>
 
-            <p className="text-base font-light leading-relaxed text-[#2b2b2b]">
-              RUTH is renowned for offering the finest 100% human hair, sourced
-              ethically and crafted for flawless, natural beauty. Featured by
-              industry leaders and loved by style icons worldwide, our hair
-              delivers unmatched softness, shine, and longevity. Every strand
-              embodies sophistication, versatility, and luxury you can feel.
+            <p className="text-base font-light leading-relaxed ">
+              RUTH offers meticulously sourced human hair, crafted to feel
+              effortless and natural. Designed for longevity, softness, and
+              movement, each piece reflects a refined balance of beauty and
+              intention. Hair that adapts to you — never the other way around.
             </p>
 
             <a
               href="#about"
-              className="inline-block text-sm tracking-[0.25em] font-light text-[#2b2b2b] uppercase hover:opacity-70 transition-opacity duration-200"
+              className="inline-block text-sm tracking-[0.25em] font-light  uppercase hover:opacity-70 transition-opacity duration-200"
             >
               ( About Us )
             </a>
@@ -104,10 +108,10 @@ const BioSection = () => {
         </div>
 
         {/* Desktop Layout */}
-        <div className="hidden md:block">
-          <div className="grid grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="hidden md:block relative">
+          <div className="flex items-end gap-16 lg:gap-24">
             {/* Left Content */}
-            <div className="col-span-5 space-y-8 lg:space-y-12">
+            <div className="shrink-0 space-y-8 lg:space-y-12 pt-8">
               {/* Product Image */}
               <motion.div
                 initial="hidden"
@@ -117,8 +121,8 @@ const BioSection = () => {
                 transition={transitions.subtle}
                 className="flex justify-start"
               >
-                <div className="w-32 py-5 flex justify-center items-center bg-card-bg">
-                  <div className="w-28 h-38  relative">
+                <div className="w-32 py-6 px-8 flex justify-center items-center bg-white/40">
+                    <div className="w-28 h-38  relative">
                     <Image
                       fill
                       loading="eager"
@@ -139,47 +143,52 @@ const BioSection = () => {
                 transition={transitions.section}
                 className="space-y-6 lg:space-y-8 max-w-md"
               >
-                <h3 className="font-serif text-xl lg:text-2xl tracking-widest text-[#2b2b2b] uppercase">
+                <h3 className="font-serif text-xl lg:text-2xl tracking-widest  uppercase">
                   About the Brand
                 </h3>
 
-                <p className="text-base lg:text-lg font-light leading-relaxed text-[#2b2b2b]">
-                  RUTH is renowned for offering the finest 100% human hair,
-                  sourced ethically and crafted for flawless, natural beauty.
-                  Featured by industry leaders and loved by style icons
-                  worldwide, our hair delivers unmatched softness, shine, and
-                  longevity. Every strand embodies sophistication, versatility,
-                  and luxury you can feel.
+                <p className="text-base lg:text-lg font-light leading-relaxed ">
+                  RUTH offers meticulously sourced human hair, crafted to feel
+                  effortless and natural. Designed for longevity, softness, and
+                  movement, each piece reflects a refined balance of beauty and
+                  intention. Hair that adapts to you — never the other way
+                  around.
                 </p>
 
                 <a
                   href="#about"
-                  className="inline-block text-sm tracking-[0.25em] font-light text-[#2b2b2b] uppercase hover:opacity-70 transition-opacity duration-200"
+                  className="inline-block text-sm tracking-[0.25em] font-light  uppercase hover:opacity-70 transition-opacity duration-200"
                 >
                   ( About Us )
                 </a>
               </motion.div>
             </div>
 
-            {/* Right Content - Heading & Image */}
-            <div className="col-span-7 space-y-8 lg:space-y-12">
-              {/* Heading */}
-              <motion.h2
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-                variants={fadeUp}
-                transition={transitions.section}
-                className="font-serif text-5xl lg:text-6xl xl:text-7xl leading-tight tracking-wide text-[#2b2b2b] text-right pr-0 lg:pr-8"
-              >
-                TIMELESS BEAUTY,
-                <br />
-                LUXURIOUSLY CRAFTED.
-                <br />
-                HAIR THAT INSPIRES
-                <br />
-                CONFIDENCE AND ELEGANCE.
-              </motion.h2>
+            {/* Right Content - Image with Overlapping Heading */}
+            <div className="flex-1 relative min-h-150 lg:min-h-175">
+              {/* Heading - Absolutely positioned at top right, overlapping image */}
+              <div className="absolute top-0 right-0 z-10 pr-4 lg:pr-12 max-w-2xl">
+                <motion.h2
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-100px" }}
+                  variants={fadeUp}
+                  transition={transitions.section}
+                  className="font-serif text-4xl lg:text-5xl xl:text-6xl leading-tight tracking-wide  text-right"
+                >
+                  TIMELESS BEAUTY,
+                </motion.h2>
+                <motion.h3
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-100px" }}
+                  variants={fadeUp}
+                  transition={transitions.section}
+                  className="font-serif text-2xl lg:text-3xl xl:text-4xl leading-tight tracking-wide  text-right "
+                >
+                  Luxury human hair, crafted with intention.
+                </motion.h3>
+              </div>
 
               {/* Image */}
               <motion.div
@@ -188,15 +197,15 @@ const BioSection = () => {
                 viewport={{ once: true, margin: "-100px" }}
                 variants={imageReveal}
                 transition={transitions.page}
-                className="relative aspect-[4/5] overflow-hidden ml-auto max-w-xl"
+                className="relative aspect-5/7 h-150 lg:h-175 overflow-hidden mt-24 lg:mt-36"
               >
-                 <Image
-              fill
-              loading="eager"
-              src="/images/models/Specific Model Portrait.png"
-              alt="Model with curly hair"
-              className="w-full h-full object-cover"
-            />
+                  <Image
+                  fill
+                  loading="eager"
+                  src="/images/models/Specific Model Portrait.png"
+                  alt="Model with curly hair"
+                  className="w-full h-full object-cover"
+                />
               </motion.div>
             </div>
           </div>

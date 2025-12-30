@@ -8,8 +8,7 @@
   --charcoal: #2b2b2b;
   --card-bg: #f2efe8;
   
-  --font-sans: var(--font-helvetica);
-  --font-serif: var(--font-rhiffiral);
+
 }
 
 /* ------------------------------
@@ -20,17 +19,11 @@
   --color-ivory: #fffff0;
   --color-charcoal: #2b2b2b;
   --color-card-bg: #f2efe8;
+    --font-sans: var(--font-helvetica);
+  --font-serif: var(--font-rhiffiral);
 }
 
-/* OVERRIDE Tailwind theme tokens */
-@layer theme {
-  :root {
-    --font-sans: var(--font-helvetica), system-ui, sans-serif;
-    --font-serif: var(--font-rhiffiral), Georgia, serif;
 
-    --default-font-family: var(--font-sans);
-  }
-}
 /* ------------------------------
    UTILITIES
 -------------------------------- */
@@ -47,11 +40,11 @@
     padding-right: 1.5rem;
   }
   .font-sans {
-    font-family: var(--font-sans);
+    font-family: var(--font-helvetica);
   }
 
   .font-serif {
-    font-family: var(--font-serif);
+    font-family: var(--font-rhiffiral);
   }
 
   @media (min-width: 768px) {
