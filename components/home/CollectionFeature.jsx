@@ -7,8 +7,24 @@ import {
   fadeOnly,
 } from "@/lib/motion-variants";
 import Image from "next/image";
-import { products , categories } from "../data/products";
-
+import { products as bons, categories } from "../data/products";
+const products = [
+  {
+    id: "001",
+    name: "Brazilian Straight Lace Front Wig",
+    modelImage: [
+      "/images/models/Human Hair Model 3 - Curly Hair.png",
+      "https://images.unsplash.com/photo-1583291821959-cc6f5c04e5d3?w=1200&q=80",
+    ],
+    productImage: [
+      "/images/products/Deep Curls Hair Product Design.png",
+    ],
+    styleCategory: "Lace Front Wigs",
+    textureCategory: "Straight Hair",
+    description:
+      "Our signature collection is crafted from carefully sourced human hair, selected for its natural texture, softness, and longevity. Designed to feel effortless, each piece reflects quiet refinement and lasting quality.",
+  },
+];
 
 const CollectionFeature = () => {
   const [selectedStyle, setSelectedStyle] = useState("Lace Front Wigs");
@@ -23,7 +39,7 @@ const CollectionFeature = () => {
     products.find((p) => p.styleCategory === selectedStyle) || products[0];
 
   return (
-    <section className=" py-16 md:py-20 lg:py-24">
+    <section className=" py-16 md:py-20 lg:py-24 overflow-x-clip">
       <div className="luxury-container">
         {/* Header */}
         <motion.div
@@ -121,7 +137,7 @@ const CollectionFeature = () => {
         {/* Product Display */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
           {/* Left - Images */}
-          <div className="relative md:ml-30 md:h-125 md:w-87.5 bg-amber-400">
+          <div className="relative md:ml-30 md:h-125 md:w-87.5">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentProduct.id}
