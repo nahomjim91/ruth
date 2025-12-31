@@ -2,6 +2,7 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "@/components/layout/Navigation";
+import Footer from "@/components/layout/Footer";
 
 // Configure Rhiffiral Serif (for logo and headers)
 const rhiffiralSerif = localFont({
@@ -60,6 +61,7 @@ export default function RootLayout({ children }) {
       <body className={`${rhiffiralSerif.variable} ${helveticaNow.variable}`}>
         <Navigation/>
         {children}
+        <Footer/>
       </body>
     </html>
   );
