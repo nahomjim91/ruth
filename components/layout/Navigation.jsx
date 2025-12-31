@@ -1,7 +1,8 @@
-'use client';
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Link from 'next/link';
+"use client";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import { Diamond, ShoppingBag } from "lucide-react";
 
 // Motion variants from RUTH brand guidelines
 const transitions = {
@@ -29,19 +30,19 @@ const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: 'ABOUT', href: '#about' },
-    { label: 'PRODUCTS', href: '#products' },
-    { label: 'JOURNAL', href: '#journal' },
-    { label: 'CONTACT', href: '#contact' },
+    { label: "ABOUT", href: "#about" },
+    { label: "PRODUCTS", href: "#products" },
+    { label: "JOURNAL", href: "#journal" },
+    { label: "CONTACT", href: "#contact" },
   ];
   useEffect(() => {
     if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [isMenuOpen]);
 
@@ -59,27 +60,30 @@ const Navigation = () => {
           <div className="md:hidden flex items-center justify-between">
             {/* Logo */}
             <Link href="/" className="block">
-              <span className="font-serif text-3xl tracking-wider">
-                RUTH
-              </span>
+              <span className="font-serif text-3xl tracking-wider">RUTH</span>
             </Link>
 
             {/* Hamburger Button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="w-12 h-12 flex items-center justify-center -mr-3"
-              aria-label="Toggle menu"
-            >
-              <div className="w-8 space-y-2">
-                <span className="block h-px bg-charcoal transition-all duration-300" />
-                <span className="block h-px bg-charcoal transition-all duration-300" />
+            <div className="flex items-center">
+              <div className="cursor-pointer w-10">
+                <ShoppingBag size={20} className="text-charcoal" />
               </div>
-            </button>
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="w-12 h-12 flex items-center justify-center -mr-3"
+                aria-label="Toggle menu"
+              >
+                <div className="w-8 space-y-2">
+                  <span className="block h-px bg-charcoal transition-all duration-300" />
+                  <span className="block h-px bg-charcoal transition-all duration-300" />
+                </div>
+              </button>
+            </div>
           </div>
 
           {/* Desktop Layout */}
-          <div className="hidden md:flex items-center justify-center">
-            <div className="flex items-center gap-16">
+          <div className="hidden md:flex items-center justify-between">
+            <div className="flex items-center justify-around px-32 gap-16 flex-1 ">
               {/* Left Links */}
               <a
                 href="#about"
@@ -87,7 +91,7 @@ const Navigation = () => {
               >
                 ABOUT
               </a>
-              <span className="w-1 h-1 bg-charcoal rounded-full opacity-40" />
+              <Diamond size={10} fill="#2b2b2b" className="opacity-50" />
               <a
                 href="#products"
                 className="text-sm tracking-widest font-light  hover:opacity-70 transition-opacity duration-200"
@@ -109,7 +113,7 @@ const Navigation = () => {
               >
                 JOURNAL
               </a>
-              <span className="w-1 h-1 bg-charcoal rounded-full opacity-40" />
+              <Diamond size={10} fill="#2b2b2b" className="opacity-50" />
               <a
                 href="#contact"
                 className="text-sm tracking-widest font-light  hover:opacity-70 transition-opacity duration-200"
@@ -117,12 +121,15 @@ const Navigation = () => {
                 CONTACT
               </a>
             </div>
+            <div className="cursor-pointer w-10">
+              <ShoppingBag size={20} className="text-charcoal hover:opacity-70" />
+            </div>
           </div>
         </nav>
       </motion.header>
 
       {/* Mobile Menu Overlay */}
-     <AnimatePresence>
+      <AnimatePresence>
         {isMenuOpen && (
           <motion.div
             initial="hidden"
@@ -130,14 +137,14 @@ const Navigation = () => {
             exit="exit"
             variants={navOverlay}
             className="fixed inset-0 z-50 bg-ivory md:hidden overflow-hidden"
-            style={{ 
-              position: 'fixed',
+            style={{
+              position: "fixed",
               top: 0,
               left: 0,
               right: 0,
               bottom: 0,
-              height: '100vh',
-              height: '100dvh'
+              height: "100vh",
+              height: "100dvh",
             }}
           >
             <div className="flex flex-col items-center justify-center h-full">
