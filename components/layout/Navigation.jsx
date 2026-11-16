@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { Diamond, List, X } from "@phosphor-icons/react";
+import { Diamond, X } from "@phosphor-icons/react";
 import { fadeOnly, navOverlay, transitions } from "@/lib/motion-variants";
 
 const navLinks = [
@@ -18,8 +18,9 @@ const rightLinks = navLinks.slice(2);
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+// Measured from design: 14px caps, slightly negative tracking
 const desktopLinkClass =
-  "text-sm tracking-widest font-light hover:opacity-70 transition-opacity duration-200";
+  "relative -top-px block text-sm leading-5 tracking-[-0.02em] font-light hover:opacity-70 transition-opacity duration-200";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -95,7 +96,8 @@ const Navigation = () => {
         transition={transitions.subtle}
         className="fixed top-0 left-0 right-0 z-50 bg-ivory"
       >
-        <nav className="luxury-container py-3 lg:py-8" aria-label="Main">
+        {/* Mobile bar is 72px; desktop bar is 106px (35 + 36 + 35) */}
+        <nav className="luxury-container py-3 lg:py-[35px]" aria-label="Main">
           {/* Mobile Layout — 72px bar: logo left, three-line toggle right */}
           <div className="lg:hidden flex h-12 items-center justify-between">
             {/* Logo */}
@@ -113,33 +115,43 @@ const Navigation = () => {
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
             >
-              {/* size 44 → 32px-wide glyph, matching the design */}
-              <List size={44} weight="thin" className="text-charcoal" aria-hidden="true" />
+              {/* Three 1px lines, 31×19px, matching the design */}
+              <span
+                className="relative -top-[1.5px] -left-[0.5px] flex h-[19px] w-[31px] flex-col justify-between"
+                aria-hidden="true"
+              >
+                <span className="block h-px bg-charcoal" />
+                <span className="block h-px bg-charcoal" />
+                <span className="block h-px bg-charcoal" />
+              </span>
             </button>
           </div>
 
           {/* Desktop Layout */}
-          <div className="hidden lg:flex items-center justify-around px-32 gap-16">
+          {/* Item margins are measured from design/mobile-menu.png (1280px
+              frame). The design's gaps are not uniform, and the group sits
+              3.5px left of centre (pr-[7px]). */}
+          <div className="hidden lg:flex h-9 items-center justify-center pr-[7px]">
             {/* Left Links */}
             <Link href={leftLinks[0].href} className={desktopLinkClass}>
               {leftLinks[0].label}
             </Link>
-            <Diamond size={8} weight="fill" className="text-charcoal" aria-hidden="true" />
-            <Link href={leftLinks[1].href} className={desktopLinkClass}>
+            <Diamond size={8.5} weight="fill" className="ml-[60px] text-charcoal" aria-hidden="true" />
+            <Link href={leftLinks[1].href} className={`ml-[58px] ${desktopLinkClass}`}>
               {leftLinks[1].label}
             </Link>
 
             {/* Center Logo */}
-            <Link href="/" className="mx-8">
-              <span className="font-serif text-4xl tracking-wider">RUTH</span>
+            <Link href="/" className="ml-[83px] block leading-9">
+              <span className="font-serif text-3xl tracking-widest">RUTH</span>
             </Link>
 
             {/* Right Links */}
-            <Link href={rightLinks[0].href} className={desktopLinkClass}>
+            <Link href={rightLinks[0].href} className={`ml-[79px] ${desktopLinkClass}`}>
               {rightLinks[0].label}
             </Link>
-            <Diamond size={8} weight="fill" className="text-charcoal" aria-hidden="true" />
-            <Link href={rightLinks[1].href} className={desktopLinkClass}>
+            <Diamond size={8.5} weight="fill" className="ml-[58px] text-charcoal" aria-hidden="true" />
+            <Link href={rightLinks[1].href} className={`ml-[57px] ${desktopLinkClass}`}>
               {rightLinks[1].label}
             </Link>
           </div>
@@ -195,7 +207,7 @@ const Navigation = () => {
       </AnimatePresence>
 
       {/* Spacer to prevent content from hiding under fixed nav */}
-      <div className="h-18 lg:h-24" aria-hidden="true" />
+      <div className="h-18 lg:h-[106px]" aria-hidden="true" />
     </>
   );
 };
