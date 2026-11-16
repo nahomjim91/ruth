@@ -9,21 +9,18 @@ import {
   fadeUp,
   fadeOnly,
 } from "@/lib/motion-variants";
-import { products, categories } from "@/components/data/products";
+import {
+  products,
+  categories,
+  textures,
+  getCategory,
+  getTexture,
+  categoryPath,
+} from "@/lib/catalog";
 
-// Top 3 categories shown on the home page
-const styleCategories = categories.styleCategories.slice(0, 3);
-const textureCategories = categories.textureCategories.slice(0, 3);
-
-// TEMPORARY (until Phase 2 / lib/catalog.js): the catalogue's image paths
-// don't exist in /public yet, so show existing editorial imagery per texture.
-const placeholderModelImage = {
-  "Straight Hair": "/images/models/Human Hair Model 1 - Straight Hair.png",
-  "Body Wave": "/images/models/Human Hair Model 2 - Wavy Hair.png",
-  "Deep Wave": "/images/models/Deep Waves Hair Model.png",
-};
-const fallbackModelImage = "/images/models/Human Hair Model 3 - Curly Hair.png";
-const placeholderProductImage = "/images/products/Deep Curls Hair Product Design.png";
+// Top 3 styles and textures shown on the home page
+const styleCategories = categories.slice(0, 3);
+const textureCategories = textures.slice(0, 3);
 
 const EMPTY_MESSAGE =
   "We don't have a ready-made piece in this combination right now. Reach out and we'll help you find the right match.";
@@ -46,19 +43,19 @@ const CategoryList = ({ title, items, selected, onSelect, listClassName = "" }) 
   <div>
     <h3 className={labelClass}>{title}</h3>
     <ul className={`space-y-4 ${listClassName}`}>
-      {items.map((category) => (
-        <li key={category}>
+      {items.map((item) => (
+        <li key={item.slug}>
           <button
             type="button"
-            onClick={() => onSelect(category)}
-            aria-pressed={selected === category}
+            onClick={() => onSelect(item.slug)}
+            aria-pressed={selected === item.slug}
             className={`text-left font-light tracking-wide transition-all duration-200 cursor-pointer ${
-              selected === category
+              selected === item.slug
                 ? "underline underline-offset-4"
                 : "text-charcoal/40 hover:text-charcoal/70"
             }`}
           >
-            {category}
+            {item.name}
           </button>
         </li>
       ))}
@@ -102,7 +99,7 @@ const FeatureImages = ({ view, frameClassName, imageSizes }) => (
         <Image
           fill
           sizes="128px"
-          src={placeholderProductImage}
+          src={view.productImage}
           alt={view.productAlt}
           className="object-contain"
         />
@@ -123,7 +120,7 @@ const FeatureContent = ({ view }) => (
       className="space-y-8"
     >
       <h3 className="font-serif text-4xl lg:text-5xl leading-tight tracking-wide">
-        {view.style}
+        {view.styleName}
       </h3>
 
       {view.product && (
@@ -136,7 +133,7 @@ const FeatureContent = ({ view }) => (
         {view.product ? view.product.description : EMPTY_MESSAGE}
       </p>
 
-      <Link href={view.product ? "/products" : "/contact"} className={linkClass}>
+      <Link href={view.product ? view.collectionHref : "/contact"} className={linkClass}>
         {view.product ? "( View the Collection )" : "( Contact Us )"}
       </Link>
     </motion.div>
@@ -148,26 +145,31 @@ const FeatureContent = ({ view }) => (
    --------------------------------------------------------- */
 
 const CollectionFeature = () => {
-  const [selectedStyle, setSelectedStyle] = useState(styleCategories[0]);
-  const [selectedTexture, setSelectedTexture] = useState(textureCategories[0]);
+  const [selectedStyle, setSelectedStyle] = useState(styleCategories[0].slug);
+  const [selectedTexture, setSelectedTexture] = useState(textureCategories[0].slug);
+
+  const category = getCategory(selectedStyle);
+  const texture = getTexture(selectedTexture);
 
   // Product that matches BOTH filters (may be undefined)
   const product = products.find(
-    (p) =>
-      p.styleCategory === selectedStyle && p.textureCategory === selectedTexture
+    (p) => p.category === selectedStyle && p.texture === selectedTexture
   );
 
   const view = {
     key: `${selectedStyle}-${selectedTexture}`,
-    style: selectedStyle,
+    styleName: category.name,
     product,
-    modelImage: placeholderModelImage[selectedTexture] ?? fallbackModelImage,
+    collectionHref: categoryPath(category.slug),
+    // images[0] = model shot, images[1] = product shot
+    modelImage: product ? product.images[0] : category.image,
+    productImage: product ? product.images[1] ?? product.images[0] : category.image,
     imageAlt: product
       ? `Model wearing the ${product.name}`
-      : `Model with ${selectedTexture.toLowerCase()} human hair`,
+      : `Model wearing ${texture.name.toLowerCase()} ${category.name.toLowerCase()}`,
     productAlt: product
       ? `${product.name}, product detail`
-      : "RUTH human hair, shown in its signature packaging",
+      : `${category.name}, product detail`,
   };
 
   const styleList = (props) => (

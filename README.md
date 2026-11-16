@@ -33,9 +33,9 @@ app/                 Routes, root layout, global styles, fonts
 components/
   home/              Home page sections
   layout/            Navigation and Footer
-  data/              Mock catalogue (moving to lib/catalog.js)
 lib/
   business.js        Business info: phone, email, WhatsApp, socials
+  catalog.js         Categories, products and lookup helpers
   motion-variants.js Brand motion system (easeOut only)
 public/images/       Model and product photography
 ```
