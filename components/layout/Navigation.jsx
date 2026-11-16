@@ -1,49 +1,88 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { Diamond, ShoppingBag } from "lucide-react";
+import { Diamond, List, X } from "@phosphor-icons/react";
+import { fadeOnly, navOverlay, transitions } from "@/lib/motion-variants";
 
-// Motion variants from RUTH brand guidelines
-const transitions = {
-  page: { duration: 0.8, ease: "easeOut" },
-  section: { duration: 0.6, ease: "easeOut" },
-  subtle: { duration: 0.45, ease: "easeOut" },
-  hover: { duration: 0.25, ease: "easeOut" },
-  modal: { duration: 0.3, ease: "easeOut" },
-};
+const navLinks = [
+  { label: "ABOUT", href: "/about" },
+  { label: "PRODUCTS", href: "/products" },
+  { label: "JOURNAL", href: "/journal" },
+  { label: "CONTACT", href: "/contact" },
+];
 
-const navOverlay = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1 },
-  exit: { opacity: 0 },
-  transition: transitions.section,
-};
+const leftLinks = navLinks.slice(0, 2);
+const rightLinks = navLinks.slice(2);
 
-const fadeOnly = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1 },
-  transition: transitions.subtle,
-};
+const FOCUSABLE =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const desktopLinkClass =
+  "text-sm tracking-widest font-light hover:opacity-70 transition-opacity duration-200";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const toggleButtonRef = useRef(null);
+  const wasOpenRef = useRef(false);
 
-  const navLinks = [
-    { label: "ABOUT", href: "#about" },
-    { label: "PRODUCTS", href: "#products" },
-    { label: "JOURNAL", href: "#journal" },
-    { label: "CONTACT", href: "#contact" },
-  ];
+  const closeMenu = () => setIsMenuOpen(false);
+
+  // Lock body scroll while the mobile menu is open
   useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = isMenuOpen ? "hidden" : "unset";
     return () => {
       document.body.style.overflow = "unset";
     };
+  }, [isMenuOpen]);
+
+  // Focus management: move focus into the menu on open,
+  // return it to the toggle button on close
+  useEffect(() => {
+    if (isMenuOpen) {
+      wasOpenRef.current = true;
+      closeButtonRef.current?.focus();
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      toggleButtonRef.current?.focus();
+    }
+  }, [isMenuOpen]);
+
+  // Escape to close + focus trap
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setIsMenuOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab" || !menuRef.current) return;
+
+      const focusable = menuRef.current.querySelectorAll(FOCUSABLE);
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      } else if (!menuRef.current.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isMenuOpen]);
 
   return (
@@ -53,138 +92,110 @@ const Navigation = () => {
         initial="hidden"
         animate="visible"
         variants={fadeOnly}
-        className="fixed top-0 left-0 right-0 z-50 bg-ivory "
+        transition={transitions.subtle}
+        className="fixed top-0 left-0 right-0 z-50 bg-ivory"
       >
-        <nav className="luxury-container py-6 md:py-8">
-          {/* Mobile Layout */}
-          <div className="md:hidden flex items-center justify-between">
+        <nav className="luxury-container py-3 lg:py-8" aria-label="Main">
+          {/* Mobile Layout — 72px bar: logo left, three-line toggle right */}
+          <div className="lg:hidden flex h-12 items-center justify-between">
             {/* Logo */}
             <Link href="/" className="block">
-              <span className="font-serif text-3xl tracking-wider">RUTH</span>
+              <span className="font-serif text-3xl tracking-widest">RUTH</span>
             </Link>
 
             {/* Hamburger Button */}
-            <div className="flex items-center">
-              <div className="cursor-pointer w-10">
-                <ShoppingBag size={20} className="text-charcoal" />
-              </div>
-              <button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="w-12 h-12 flex items-center justify-center -mr-3"
-                aria-label="Toggle menu"
-              >
-                <div className="w-8 space-y-2">
-                  <span className="block h-px bg-charcoal transition-all duration-300" />
-                  <span className="block h-px bg-charcoal transition-all duration-300" />
-                </div>
-              </button>
-            </div>
+            <button
+              ref={toggleButtonRef}
+              type="button"
+              onClick={() => setIsMenuOpen(true)}
+              className="w-12 h-12 flex items-center justify-center -mr-3"
+              aria-label="Open menu"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+            >
+              {/* size 44 → 32px-wide glyph, matching the design */}
+              <List size={44} weight="thin" className="text-charcoal" aria-hidden="true" />
+            </button>
           </div>
 
           {/* Desktop Layout */}
-          <div className="hidden md:flex items-center justify-between">
-            <div className="flex items-center justify-around px-32 gap-16 flex-1 ">
-              {/* Left Links */}
-              <a
-                href="#about"
-                className="text-sm tracking-widest font-light  hover:opacity-70 transition-opacity duration-200"
-              >
-                ABOUT
-              </a>
-              <Diamond size={10} fill="#2b2b2b" className="opacity-50" />
-              <a
-                href="#products"
-                className="text-sm tracking-widest font-light  hover:opacity-70 transition-opacity duration-200"
-              >
-                PRODUCTS
-              </a>
+          <div className="hidden lg:flex items-center justify-around px-32 gap-16">
+            {/* Left Links */}
+            <Link href={leftLinks[0].href} className={desktopLinkClass}>
+              {leftLinks[0].label}
+            </Link>
+            <Diamond size={8} weight="fill" className="text-charcoal" aria-hidden="true" />
+            <Link href={leftLinks[1].href} className={desktopLinkClass}>
+              {leftLinks[1].label}
+            </Link>
 
-              {/* Center Logo */}
-              <Link href="/" className="mx-8">
-                <span className="font-serif text-4xl tracking-wider ">
-                  RUTH
-                </span>
-              </Link>
+            {/* Center Logo */}
+            <Link href="/" className="mx-8">
+              <span className="font-serif text-4xl tracking-wider">RUTH</span>
+            </Link>
 
-              {/* Right Links */}
-              <a
-                href="#journal"
-                className="text-sm tracking-widest font-light  hover:opacity-70 transition-opacity duration-200"
-              >
-                JOURNAL
-              </a>
-              <Diamond size={10} fill="#2b2b2b" className="opacity-50" />
-              <a
-                href="#contact"
-                className="text-sm tracking-widest font-light  hover:opacity-70 transition-opacity duration-200"
-              >
-                CONTACT
-              </a>
-            </div>
-            <div className="cursor-pointer w-10">
-              <ShoppingBag size={20} className="text-charcoal hover:opacity-70" />
-            </div>
+            {/* Right Links */}
+            <Link href={rightLinks[0].href} className={desktopLinkClass}>
+              {rightLinks[0].label}
+            </Link>
+            <Diamond size={8} weight="fill" className="text-charcoal" aria-hidden="true" />
+            <Link href={rightLinks[1].href} className={desktopLinkClass}>
+              {rightLinks[1].label}
+            </Link>
           </div>
         </nav>
       </motion.header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Overlay — matches design/mobile-menu.png */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
+            ref={menuRef}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
             initial="hidden"
             animate="visible"
             exit="exit"
             variants={navOverlay}
-            className="fixed inset-0 z-50 bg-ivory md:hidden overflow-hidden"
-            style={{
-              position: "fixed",
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: "100vh",
-              height: "100dvh",
-            }}
+            transition={transitions.section}
+            className="fixed inset-0 z-50 h-dvh overflow-y-auto bg-ivory lg:hidden"
           >
-            <div className="flex flex-col items-center justify-center h-full">
-              {/* Close Button */}
-              <button
-                onClick={() => setIsMenuOpen(false)}
-                className="absolute top-6 right-6 w-12 h-12 flex items-center justify-center"
-                aria-label="Close menu"
-              >
-                <svg
-                  className="w-8 h-8 text-charcoal"
-                  fill="none"
-                  strokeWidth="1"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
+            {/* Close Button — 20px X, inset 20px from top/right */}
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={closeMenu}
+              className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center text-charcoal"
+              aria-label="Close menu"
+            >
+              {/* size 34 → 20px glyph, matching the design */}
+              <X size={34} weight="thin" aria-hidden="true" />
+            </button>
 
-              {/* Menu Links */}
-              <div className="flex flex-col items-center gap-12">
+            {/* Menu Links — 80px rhythm */}
+            <nav aria-label="Mobile" className="pt-44 pb-16">
+              <ul className="flex flex-col items-center gap-13">
                 {navLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="text-2xl tracking-[0.25em] font-light hover:opacity-70 transition-opacity duration-200"
-                  >
-                    {link.label}
-                  </a>
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      onClick={closeMenu}
+                      className="block text-[18.5px] leading-7 font-light text-charcoal hover:opacity-70 transition-opacity duration-200"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Spacer to prevent content from hiding under fixed nav */}
-      <div className="h-20 md:h-24" />
+      <div className="h-18 lg:h-24" aria-hidden="true" />
     </>
   );
 };

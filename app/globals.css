@@ -47,7 +47,8 @@
     font-family: var(--font-rhiffiral);
   }
 
-  @media (min-width: 768px) {
+  /* Matches the site-wide mobile → desktop switch at lg (1024px) */
+  @media (min-width: 1024px) {
     .luxury-container {
       padding-left: 3rem;
       padding-right: 3rem;
@@ -73,7 +74,9 @@
   body {
     background-color: var(--color-ivory);
     color: var(--color-charcoal);
-    font-family: var(--font-sans);
+    /* Reference the next/font variable directly: it is defined on <body>,
+       so --font-sans (declared on :root) can't resolve it. */
+    font-family: var(--font-helvetica), sans-serif;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -85,7 +88,7 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-serif);
+    font-family: var(--font-rhiffiral), serif;
     font-weight: 300;
     letter-spacing: 0.02em;
   }

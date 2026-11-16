@@ -2,8 +2,16 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { imageReveal, transitions , fadeUp ,pageFade , staggerContainer } from '@/lib/motion-variants';
+import {
+  imageReveal,
+  transitions,
+  fadeUp,
+  pageFade,
+  staggerContainer,
+} from "@/lib/motion-variants";
 
+const ctaClass =
+  "inline-block text-sm font-light uppercase hover:opacity-70 transition-opacity duration-200";
 
 const HeroSection = () => {
   return (
@@ -16,7 +24,7 @@ const HeroSection = () => {
     >
       <div className="luxury-container py-6">
         {/* Mobile Layout */}
-        <div className="md:hidden space-y-12">
+        <div className="lg:hidden mx-auto max-w-xl space-y-12">
           {/* Main Image */}
           <motion.div
             variants={imageReveal}
@@ -25,10 +33,11 @@ const HeroSection = () => {
           >
             <Image
               fill
+              priority
+              sizes="(min-width: 640px) 576px, 100vw"
               src="/images/models/Deep Waves Hair Model.png"
-              alt="Model with curly hair"
-              className="w-full h-full object-cover"
-              loading="eager"
+              alt="Model wearing long, deep wave human hair from RUTH"
+              className="object-cover"
             />
           </motion.div>
 
@@ -38,32 +47,26 @@ const HeroSection = () => {
             transition={transitions.section}
             className="text-center px-4"
           >
-            <h1 className="font-serif text-6xl leading-[0.95] tracking-tight  mb-8">
+            <h1 className="font-serif text-6xl leading-[0.95] tracking-tight mb-8">
               MODERN
               <br />
               <span className="text-5xl">&</span> REFINED
             </h1>
 
-            <p className="text-base font-light leading-relaxed  mb-3 tracking-wide">
+            <p className="text-base font-light leading-relaxed mb-3 tracking-wide">
               Refined human hair,
             </p>
-            <p className="text-base font-light leading-relaxed  mb-10 tracking-wide">
+            <p className="text-base font-light leading-relaxed mb-10 tracking-wide">
               crafted with restraint and intention.
             </p>
 
-            <a
-              href="#collection"
-              className="inline-block text-sm tracking-[0.2em] font-light  uppercase hover:opacity-70 transition-opacity duration-200"
-            >
+            <Link href="/products" className={`${ctaClass} tracking-[0.2em]`}>
               ( View the Collection )
-            </a>
+            </Link>
           </motion.div>
 
           {/* Secondary Images Grid */}
-          <motion.div
-            variants={staggerContainer}
-            className="grid grid-cols-2 gap-4"
-          >
+          <motion.div variants={staggerContainer} className="grid grid-cols-2 gap-4">
             <motion.div
               variants={imageReveal}
               transition={transitions.page}
@@ -71,10 +74,10 @@ const HeroSection = () => {
             >
               <Image
                 fill
-                loading="eager"
+                sizes="(min-width: 640px) 288px, 50vw"
                 src="/images/models/Soft Waves Hair Model.png"
-                alt="Model with straight hair"
-                className="w-full h-full object-cover"
+                alt="Model with soft, loose waves in luxury human hair"
+                className="object-cover"
               />
             </motion.div>
             <motion.div
@@ -84,66 +87,67 @@ const HeroSection = () => {
             >
               <Image
                 fill
-                loading="eager"
+                sizes="(min-width: 640px) 288px, 50vw"
                 src="/images/models/Soft Waves Romantic Luxury Portrait.png"
-                alt="Model with wavy hair"
-                className="w-full h-full object-cover"
+                alt="Editorial portrait of a model with romantic soft wave hair"
+                className="object-cover"
               />
             </motion.div>
           </motion.div>
         </div>
 
         {/* Desktop Layout */}
-        <div className="hidden md:block relative">
+        <div className="hidden lg:block relative">
           <div className="flex gap-4">
             {/* Left Image */}
             <motion.div
               variants={imageReveal}
               transition={transitions.page}
-              className="  relative h-125 w-87.5 overflow-hidden"
+              className="relative h-125 w-87.5 overflow-hidden"
             >
               <Image
                 fill
-                loading="eager"
+                priority
+                sizes="350px"
                 src="/images/models/Deep Waves Hair Model.png"
-                alt="Model with curly hair"
-                className="w-full h-full object-cover"
+                alt="Model wearing long, deep wave human hair from RUTH"
+                className="object-cover"
               />
             </motion.div>
 
             {/* Center Content */}
-            <div className=" flex flex-col justify-between py-8">
+            <div className="flex flex-col justify-between py-8">
               {/* Top Section - Heading & Text */}
               <motion.div
                 variants={fadeUp}
                 transition={transitions.section}
-                className="space-y-8 lg:space-y-12 z-10"
+                className="space-y-12 z-10"
               >
-                <div>
-                  <h1 className="font-serif text-7xl lg:text-8xl xl:text-9xl leading-[0.9] tracking-widest ">
+                {/* lg (1024–1279) uses a tighter scale so the heading clears the
+                    overlapping images; xl and up is the reference layout */}
+                <h1 className="font-serif leading-[0.9] tracking-widest">
+                  <span className="block text-7xl xl:text-9xl">
                     MODERN
-                  </h1>
+                  </span>
                   <span
-                    className="text-6xl lg:text-7xl xl:text-8xl  flex gap-4 font-serif  leading-[0.9] tracking-widest"
+                    className="flex gap-4 text-6xl xl:text-8xl"
                     style={{ marginLeft: "1.2em" }}
                   >
-                    &<h2 className="pt-10 tracking-widest"> REFINED</h2>
+                    <span>&</span>
+                    <span className="pt-10">REFINED</span>
                   </span>
-                </div>
+                </h1>
 
-                <div className="space-y-2 max-w-xl flex flex-col justify-center items-center pl-30">
-                  <p className="text-lg lg:text-xl font-light leading-relaxed  tracking-wide w-full">
+                <div className="space-y-2 max-w-xl flex flex-col justify-center items-center pl-12 xl:pl-30">
+                  <p className="text-lg xl:text-xl font-light leading-relaxed tracking-wide w-full">
                     Refined human hair,
                   </p>
-                  <p className="text-lg lg:text-xl font-light leading-relaxed  tracking-wide w-full">
+                  <p className="text-lg xl:text-xl font-light leading-relaxed tracking-wide w-full">
                     crafted with restraint and intention.
                   </p>
                 </div>
-                <div className="flex pl-30">
-                  <Link
-                    href="/collection"
-                    className="inline-block  text-sm tracking-[0.25em] font-light  uppercase hover:opacity-70 transition-opacity duration-200"
-                  >
+                <div className="flex pl-12 xl:pl-30">
+                  <Link href="/products" className={`${ctaClass} tracking-[0.25em]`}>
                     ( View the Collection )
                   </Link>
                 </div>
@@ -154,37 +158,37 @@ const HeroSection = () => {
           {/* Overlapping Images - Positioned Absolutely */}
           <motion.div
             variants={staggerContainer}
-            className="absolute bottom-6 right-0 grid  gap-6 lg:gap-8"
+            className="absolute bottom-6 right-0 grid gap-8"
           >
             <motion.div
               variants={imageReveal}
               transition={transitions.page}
-              className="relative h-87.5 w-75 overflow-hidden"
+              className="relative h-60 w-52 xl:h-87.5 xl:w-75 overflow-hidden"
             >
               <Image
                 fill
-                loading="eager"
+                sizes="(min-width: 1280px) 300px, 208px"
                 src="/images/models/Soft Waves Romantic Luxury Portrait.png"
-                alt="Model with wavy hair"
-                className="w-full h-full object-cover"
+                alt="Editorial portrait of a model with romantic soft wave hair"
+                className="object-cover"
               />
             </motion.div>
           </motion.div>
           <motion.div
             variants={staggerContainer}
-            className="absolute -bottom-20 right-56 grid  gap-6 lg:gap-8"
+            className="absolute -bottom-20 right-44 xl:right-56 grid gap-8"
           >
             <motion.div
               variants={imageReveal}
               transition={transitions.page}
-              className="relative h-56 w-36 overflow-hidden"
+              className="relative h-40 w-28 xl:h-56 xl:w-36 overflow-hidden"
             >
               <Image
                 fill
-                loading="eager"
+                sizes="(min-width: 1280px) 144px, 112px"
                 src="/images/models/Soft Waves Hair Model.png"
-                alt="Model with straight hair"
-                className="w-full h-full object-cover"
+                alt="Model with soft, loose waves in luxury human hair"
+                className="object-cover"
               />
             </motion.div>
           </motion.div>

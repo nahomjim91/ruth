@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# RUTH — Luxury Human Hair
 
-## Getting Started
+Website for **RUTH**, a luxury human-hair brand based in Winnipeg, Canada. RUTH sells ready-made units (wigs, bundles, closures and extensions) online only.
 
-First, run the development server:
+There is no cart or checkout. Customers order by direct message on **WhatsApp or Telegram**, through an order form on the site.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router) with React 19, in JavaScript/JSX
+- [Tailwind CSS v4](https://tailwindcss.com). Theme tokens live in `app/globals.css`
+- [framer-motion](https://motion.dev). Shared variants live in `lib/motion-variants.js`
+- [lucide-react](https://lucide.dev) icons
+- Local fonts: Rhiffiral (serif) and Helvetica Now Display (sans)
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/                 Routes, root layout, global styles, fonts
+components/
+  home/              Home page sections
+  layout/            Navigation and Footer
+  data/              Mock catalogue (moving to lib/catalog.js)
+lib/
+  business.js        Business info: phone, email, WhatsApp, socials
+  motion-variants.js Brand motion system (easeOut only)
+public/images/       Model and product photography
+```
 
-## Learn More
+## Editing business details
 
-To learn more about Next.js, take a look at the following resources:
+All contact details and social handles live in **`lib/business.js`**. Never hardcode them in components.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+A social handle left as `"TODO"` is hidden from the footer automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design rules
 
-## Deploy on Vercel
+- Colors: ivory `#fffff0`, charcoal `#2b2b2b`, card background `#f2efe8`.
+- Motion: `easeOut` only. Animate only opacity, translateY of 24px or less, and scale of 1.03 or less. Always import variants from `lib/motion-variants.js`.
+- Mobile and desktop are built as separate layout blocks.
+- Images use `next/image` with `sizes`. Only above-the-fold images use `priority`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See `CLAUDE.md` for the full conventions and `RUTH_PLAN.md` for the roadmap.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+The site is deployed on [Vercel](https://vercel.com). The production domain will be `https://www.ruthhair.com`.
