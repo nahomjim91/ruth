@@ -63,7 +63,8 @@ const CategoryList = ({ title, items, selected, onSelect, listClassName = "" }) 
   </div>
 );
 
-const FeatureImages = ({ view, frameClassName, imageSizes }) => (
+// tilePosition: where the product tile overlaps the model image
+const FeatureImages = ({ view, frameClassName, imageSizes, tilePosition = "-bottom-8 -right-8" }) => (
   <>
     <AnimatePresence mode="wait">
       <motion.div
@@ -94,7 +95,7 @@ const FeatureImages = ({ view, frameClassName, imageSizes }) => (
         exit="hidden"
         variants={fadeOnly}
         transition={transitions.subtle}
-        className="absolute -bottom-8 -right-8 w-32 h-40 bg-card-bg backdrop-blur-sm p-4 flex items-center justify-center"
+        className={`absolute ${tilePosition} w-32 h-40 bg-card-bg backdrop-blur-sm p-4 flex items-center justify-center`}
       >
         <Image
           fill
@@ -226,6 +227,7 @@ const CollectionFeature = () => {
                 view={view}
                 frameClassName="aspect-5/7"
                 imageSizes="(min-width: 768px) 448px, 100vw"
+                tilePosition="-bottom-8 right-4"
               />
             </div>
             <FeatureContent view={view} />

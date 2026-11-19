@@ -4,23 +4,28 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Diamond, X } from "@phosphor-icons/react";
 import { fadeOnly, navOverlay, transitions } from "@/lib/motion-variants";
+import { isJournalLive } from "@/lib/journal";
 
-const navLinks = [
-  { label: "ABOUT", href: "/about" },
-  { label: "PRODUCTS", href: "/products" },
-  { label: "JOURNAL", href: "/journal" },
-  { label: "CONTACT", href: "/contact" },
-];
+const ABOUT = { label: "ABOUT", href: "/about" };
+const PRODUCTS = { label: "PRODUCTS", href: "/products" };
+const MADE_TO_ORDER = { label: "MADE TO ORDER", href: "/made-to-order" };
+const JOURNAL = { label: "JOURNAL", href: "/journal" };
+const CONTACT = { label: "CONTACT", href: "/contact" };
 
-const leftLinks = navLinks.slice(0, 2);
-const rightLinks = navLinks.slice(2);
+// Desktop: two links each side of the logo. Journal is hidden until it has
+// posts (lib/journal.js); until then Made to Order fills its slot.
+const leftLinks = [ABOUT, PRODUCTS];
+const rightLinks = [isJournalLive ? JOURNAL : MADE_TO_ORDER, CONTACT];
+
+// Mobile menu: every page
+const navLinks = [ABOUT, PRODUCTS, MADE_TO_ORDER, ...(isJournalLive ? [JOURNAL] : []), CONTACT];
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 // Measured from design: 14px caps, slightly negative tracking
 const desktopLinkClass =
-  "relative -top-px block text-sm leading-5 tracking-[-0.02em] font-light hover:opacity-70 transition-opacity duration-200";
+  "relative -top-[2px] block whitespace-nowrap text-sm leading-5 tracking-[-0.02em] font-light hover:opacity-70 transition-opacity duration-200";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -130,34 +135,43 @@ const Navigation = () => {
           </div>
 
           {/* Desktop Layout */}
-          {/* Item margins are in design units (--u), measured from
+          {/* Three columns (left links | logo | right links) so the logo stays
+              centred however many links each side has (Journal can be hidden).
+              Spacing is in design units (--u), measured from
               design/mobile-menu.png on its 1280px frame: exact at 1280,
-              proportional below it. The design's gaps are not uniform, and
-              the group sits 3.5 units left of centre (pr-u-7). Link text
-              stays a fixed 14px so it remains readable at 1024. */}
-          <div className="hidden lg:flex h-9 items-center justify-center pr-u-7">
-            {/* Left Links */}
-            <Link href={leftLinks[0].href} className={desktopLinkClass}>
-              {leftLinks[0].label}
-            </Link>
-            <Diamond size={8.5} weight="fill" className="ml-u-60 text-charcoal" aria-hidden="true" />
-            <Link href={leftLinks[1].href} className={`ml-u-58 ${desktopLinkClass}`}>
-              {leftLinks[1].label}
-            </Link>
+              proportional below it. The design's gaps are not uniform, and the
+              whole row sits 2.5 units left of centre (pr-u-5). Link text stays
+              a fixed 14px so it remains readable at 1024. */}
+          <div className="hidden lg:grid h-9 grid-cols-[1fr_auto_1fr] items-center pr-u-5">
+            {/* Left Links: ABOUT ◆ PRODUCTS, ending 84 units before the logo */}
+            <div className="flex items-center justify-end pr-u-84">
+              <Link href={leftLinks[0].href} className={desktopLinkClass}>
+                {leftLinks[0].label}
+              </Link>
+              <Diamond size={8.5} weight="fill" className="ml-u-60 text-charcoal" aria-hidden="true" />
+              <Link href={leftLinks[1].href} className={`ml-u-57 ${desktopLinkClass}`}>
+                {leftLinks[1].label}
+              </Link>
+            </div>
 
             {/* Center Logo */}
-            <Link href="/" className="ml-u-83 block leading-9">
+            <Link href="/" className="block leading-9">
               <span className="font-serif text-3xl tracking-widest">RUTH</span>
             </Link>
 
-            {/* Right Links */}
-            <Link href={rightLinks[0].href} className={`ml-u-79 ${desktopLinkClass}`}>
-              {rightLinks[0].label}
-            </Link>
-            <Diamond size={8.5} weight="fill" className="ml-u-58 text-charcoal" aria-hidden="true" />
-            <Link href={rightLinks[1].href} className={`ml-u-57 ${desktopLinkClass}`}>
-              {rightLinks[1].label}
-            </Link>
+            {/* Right Links: starting 78 units after the logo, ◆ between links */}
+            <div className="flex items-center justify-start pl-u-78">
+              {rightLinks.map((link, i) => (
+                <span key={link.href} className="flex items-center">
+                  {i > 0 && (
+                    <Diamond size={8.5} weight="fill" className="ml-u-58 text-charcoal" aria-hidden="true" />
+                  )}
+                  <Link href={link.href} className={`${i > 0 ? "ml-u-58" : ""} ${desktopLinkClass}`}>
+                    {link.label}
+                  </Link>
+                </span>
+              ))}
+            </div>
           </div>
         </nav>
       </motion.header>

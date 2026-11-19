@@ -17,7 +17,8 @@ const PRODUCT_ALT = "RUTH deep curls human hair, shown in its signature packagin
 const ctaClass =
   "inline-block text-sm tracking-[0.25em] font-light uppercase hover:opacity-70 transition-opacity duration-200";
 
-const BioSection = () => {
+// showCta: hide the ( About Us ) link when this section is used on /about
+const BioSection = ({ showCta = true }) => {
   return (
     <section className="py-16 md:py-20 lg:py-24">
       <div className="luxury-container">
@@ -107,9 +108,15 @@ const BioSection = () => {
               intention. Hair that adapts to you — never the other way around.
             </p>
 
-            <Link href="/about" className={ctaClass}>
-              ( About Us )
-            </Link>
+            {showCta && (
+
+              <Link href="/about" className={ctaClass}>
+
+                ( About Us )
+
+              </Link>
+
+            )}
           </motion.div>
         </div>
 
@@ -161,9 +168,15 @@ const BioSection = () => {
                   around.
                 </p>
 
-                <Link href="/about" className={ctaClass}>
-                  ( About Us )
-                </Link>
+                {showCta && (
+
+                  <Link href="/about" className={ctaClass}>
+
+                    ( About Us )
+
+                  </Link>
+
+                )}
               </motion.div>
             </div>
 

@@ -69,7 +69,8 @@ const MadeToOrderSection = () => {
               viewport={{ once: true, margin: "-100px" }}
               variants={fadeOnly}
               transition={transitions.subtle}
-              className="absolute -bottom-8 -left-8 w-32 h-40 bg-card-bg backdrop-blur-sm p-4 flex items-center justify-center"
+              // Inset 16px from the portrait edge so it stays inside the page padding
+              className="absolute -bottom-8 left-4 w-32 h-40 bg-card-bg backdrop-blur-sm p-4 flex items-center justify-center"
             >
               <Image
                 fill

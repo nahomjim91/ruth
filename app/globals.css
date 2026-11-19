@@ -93,10 +93,22 @@
    BASE STYLES
 -------------------------------- */
 @layer base {
+  /* Smooth scrolling is for in-page anchors only. The <html> element carries
+     data-scroll-behavior="smooth", which tells Next.js to switch it off
+     during route changes so it doesn't fight ScrollToTop. */
   html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-}
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    /* Keep anchor targets clear of the fixed header (72px mobile bar) */
+    scroll-padding-top: 72px;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      /* 106px desktop header */
+      scroll-padding-top: 106px;
+    }
+  }
 
 
   body {

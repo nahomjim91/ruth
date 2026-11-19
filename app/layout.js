@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 
 // Configure Rhiffiral Serif (for logo and headers)
 const rhiffiralSerif = localFont({
@@ -57,8 +58,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    // data-scroll-behavior: Next.js turns CSS smooth scrolling off during
+    // route changes, so it can't fight the scroll reset
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${rhiffiralSerif.variable} ${helveticaNow.variable}`}>
+        <ScrollToTop />
         <Navigation/>
         {children}
         <Footer/>

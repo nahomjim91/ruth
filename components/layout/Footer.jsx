@@ -5,12 +5,15 @@ import Image from "next/image";
 import { FacebookLogo, InstagramLogo, TiktokLogo } from "@phosphor-icons/react";
 import { fadeUp, fadeOnly, transitions } from "@/lib/motion-variants";
 import { business, socialLinks } from "@/lib/business";
+import { isJournalLive } from "@/lib/journal";
 
 const footerNavLinks = [
   { label: "HOME", href: "/" },
   { label: "ABOUT", href: "/about" },
   { label: "PRODUCTS", href: "/products" },
-  { label: "JOURNAL", href: "/journal" },
+  { label: "MADE TO ORDER", href: "/made-to-order" },
+  // Journal is hidden until it has posts (lib/journal.js)
+  ...(isJournalLive ? [{ label: "JOURNAL", href: "/journal" }] : []),
   { label: "CONTACT", href: "/contact" },
 ];
 
