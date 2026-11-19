@@ -37,7 +37,7 @@ const HeroSection = () => {
               fill
               priority
               sizes="(min-width: 640px) 576px, 100vw"
-              src="/images/models/Deep Waves Hair Model.png"
+              src="/images/models/deep-waves-model.png"
               alt="Model wearing long, deep wave human hair from RUTH"
               className="object-cover"
             />
@@ -77,7 +77,7 @@ const HeroSection = () => {
               <Image
                 fill
                 sizes="(min-width: 640px) 288px, 50vw"
-                src="/images/models/Soft Waves Hair Model.png"
+                src="/images/models/soft-waves-model.png"
                 alt="Model with soft, loose waves in luxury human hair"
                 className="object-cover"
               />
@@ -90,7 +90,7 @@ const HeroSection = () => {
               <Image
                 fill
                 sizes="(min-width: 640px) 288px, 50vw"
-                src="/images/models/Soft Waves Romantic Luxury Portrait.png"
+                src="/images/models/soft-waves-portrait.png"
                 alt="Editorial portrait of a model with romantic soft wave hair"
                 className="object-cover"
               />
@@ -111,7 +111,7 @@ const HeroSection = () => {
                 fill
                 priority
                 sizes="350px"
-                src="/images/models/Deep Waves Hair Model.png"
+                src="/images/models/deep-waves-model.png"
                 alt="Model wearing long, deep wave human hair from RUTH"
                 className="object-cover"
               />
@@ -170,7 +170,7 @@ const HeroSection = () => {
               <Image
                 fill
                 sizes="(min-width: 1280px) 300px, 208px"
-                src="/images/models/Soft Waves Romantic Luxury Portrait.png"
+                src="/images/models/soft-waves-portrait.png"
                 alt="Editorial portrait of a model with romantic soft wave hair"
                 className="object-cover"
               />
@@ -188,7 +188,7 @@ const HeroSection = () => {
               <Image
                 fill
                 sizes="(min-width: 1280px) 144px, 112px"
-                src="/images/models/Soft Waves Hair Model.png"
+                src="/images/models/soft-waves-model.png"
                 alt="Model with soft, loose waves in luxury human hair"
                 className="object-cover"
               />

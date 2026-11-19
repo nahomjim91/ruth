@@ -9,9 +9,9 @@ import {
   fadeOnly,
 } from "@/lib/motion-variants";
 
-const PORTRAIT_SRC = "/images/models/Specific Model Portrait.png";
+const PORTRAIT_SRC = "/images/models/curly-portrait.png";
 const PORTRAIT_ALT = "Portrait of a model with voluminous, natural curly human hair";
-const PRODUCT_SRC = "/images/products/Deep Curls Hair Product Design.png";
+const PRODUCT_SRC = "/images/products/deep-curls-product.png";
 const PRODUCT_ALT = "RUTH deep curls human hair, shown in its signature packaging";
 
 const ctaClass =

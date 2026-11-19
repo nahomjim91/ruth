@@ -52,7 +52,7 @@ const ProductTile = () => (
     <Image
       fill
       sizes="168px"
-      src="/images/products/Deep Curls Hair Product Design.png"
+      src="/images/products/deep-curls-product.png"
       alt="RUTH deep curls human hair, shown in its signature packaging"
       className="object-cover"
     />
