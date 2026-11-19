@@ -7,8 +7,28 @@
   --ivory: #fffff0;
   --charcoal: #2b2b2b;
   --card-bg: #f2efe8;
-  
 
+  /* ----------------------------------------------------------
+     LAYOUT SYSTEM
+     --u is the design unit. The desktop designs in /design are
+     drawn on a 1280px canvas, so 1 design px = 1 --u.
+       < 1024px          : 1px (mobile layouts don't scale)
+       1024px – 1280px   : scales linearly (0.8px at 1024)
+       ≥ 1280px          : 1px, and the container stops growing
+     Desktop sizes are written as N × --u with the *-u-N
+     utilities below, so 1280 is pixel-exact and everything in
+     between keeps the same proportions.
+     ---------------------------------------------------------- */
+  --u: 1px;
+  --container-max: 1280px;
+  --gutter-mobile: 24px;
+  --gutter-desktop: calc(50 * var(--u));
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --u: min(1px, 100vw / 1280);
+  }
 }
 
 /* ------------------------------
@@ -19,7 +39,11 @@
   --color-ivory: #fffff0;
   --color-charcoal: #2b2b2b;
   --color-card-bg: #f2efe8;
-    --font-sans: var(--font-helvetica);
+  --color-stone: #555552;      /* secondary links (EXPLORE / DETAILS) */
+  --color-line: #d5d5c9;       /* chip and accordion borders */
+  --color-sand: #e3d6c8;       /* CONTACT FOR ORDER button */
+  --color-sand-line: #bfb5a9;  /* CONTACT FOR ORDER border */
+  --font-sans: var(--font-helvetica);
   --font-serif: var(--font-rhiffiral);
 }
 
@@ -32,12 +56,15 @@
     text-wrap: balance;
   }
 
+  /* The one container: header, every page and the footer use it,
+     so all left/right edges line up at every width. */
   .luxury-container {
-    max-width: 1400px;
+    width: 100%;
+    max-width: var(--container-max);
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    padding-left: var(--gutter-mobile);
+    padding-right: var(--gutter-mobile);
   }
   .font-sans {
     font-family: var(--font-helvetica);
@@ -47,11 +74,12 @@
     font-family: var(--font-rhiffiral);
   }
 
-  /* Matches the site-wide mobile → desktop switch at lg (1024px) */
+  /* Matches the site-wide mobile → desktop switch at lg (1024px):
+     50px at 1280 (the designs' margin), scaling with --u below that */
   @media (min-width: 1024px) {
     .luxury-container {
-      padding-left: 3rem;
-      padding-right: 3rem;
+      padding-left: var(--gutter-desktop);
+      padding-right: var(--gutter-desktop);
     }
   }
 
@@ -109,3 +137,28 @@
   }
 }
 
+
+/* ------------------------------
+   DESIGN-UNIT UTILITIES
+   N design pixels → calc(N × --u). Use on desktop (lg:) layouts.
+   e.g. text-u-40, mt-u-56, w-u-451, gap-x-u-76
+-------------------------------- */
+@utility text-u-* { font-size: calc(--value(integer) * var(--u)); }
+@utility leading-u-* { line-height: calc(--value(integer) * var(--u)); }
+@utility w-u-* { width: calc(--value(integer) * var(--u)); }
+@utility h-u-* { height: calc(--value(integer) * var(--u)); }
+@utility max-w-u-* { max-width: calc(--value(integer) * var(--u)); }
+@utility mt-u-* { margin-top: calc(--value(integer) * var(--u)); }
+@utility mb-u-* { margin-bottom: calc(--value(integer) * var(--u)); }
+@utility ml-u-* { margin-left: calc(--value(integer) * var(--u)); }
+@utility pt-u-* { padding-top: calc(--value(integer) * var(--u)); }
+@utility pb-u-* { padding-bottom: calc(--value(integer) * var(--u)); }
+@utility pl-u-* { padding-left: calc(--value(integer) * var(--u)); }
+@utility pr-u-* { padding-right: calc(--value(integer) * var(--u)); }
+@utility px-u-* { padding-left: calc(--value(integer) * var(--u)); padding-right: calc(--value(integer) * var(--u)); }
+@utility gap-u-* { gap: calc(--value(integer) * var(--u)); }
+@utility gap-x-u-* { column-gap: calc(--value(integer) * var(--u)); }
+@utility gap-y-u-* { row-gap: calc(--value(integer) * var(--u)); }
+@utility space-y-u-* {
+  & > :not(:last-child) { margin-bottom: calc(--value(integer) * var(--u)); }
+}

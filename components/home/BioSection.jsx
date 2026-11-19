@@ -127,7 +127,7 @@ const BioSection = () => {
                 transition={transitions.subtle}
                 className="flex justify-start"
               >
-                <div className="w-32 py-6 px-8 flex justify-center items-center bg-white/40">
+                <div className="w-32 py-6 px-8 flex justify-center items-center bg-card-bg">
                   <div className="w-28 h-38 relative">
                     <Image
                       fill

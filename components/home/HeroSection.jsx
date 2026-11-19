@@ -20,9 +20,11 @@ const HeroSection = () => {
       animate="visible"
       variants={pageFade}
       transition={transitions.page}
-      className="min-h-screen pt-5 md:pt-6"
+      // Same bottom spacing as the other sections; on desktop +80px because the
+      // small overlapping image hangs 80px below the block (-bottom-20)
+      className="pt-5 pb-16 md:pt-6 md:pb-20 lg:pb-[176px]"
     >
-      <div className="luxury-container py-6">
+      <div className="luxury-container pt-6">
         {/* Mobile Layout */}
         <div className="lg:hidden mx-auto max-w-xl space-y-12">
           {/* Main Image */}

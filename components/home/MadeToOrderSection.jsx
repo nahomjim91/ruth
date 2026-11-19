@@ -110,7 +110,9 @@ const MadeToOrderSection = () => {
 
           {/* Right Images - Overlapping Layout */}
           <div className="col-span-7 relative">
-            <div className="relative ml-30 h-125 w-87.5">
+            {/* 1024–1279: smaller left offset so the 440px portrait stays inside
+                the container (col-span-7 is ~531px at 1024); 120px from 1280 */}
+            <div className="relative ml-[88px] xl:ml-30 h-125 w-87.5">
               <motion.div
                 initial="hidden"
                 whileInView="visible"

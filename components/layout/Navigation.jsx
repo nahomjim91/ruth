@@ -98,8 +98,10 @@ const Navigation = () => {
       >
         {/* Mobile bar is 72px; desktop bar is 106px (35 + 36 + 35) */}
         <nav className="luxury-container py-3 lg:py-[35px]" aria-label="Main">
-          {/* Mobile Layout — 72px bar: logo left, three-line toggle right */}
-          <div className="lg:hidden flex h-12 items-center justify-between">
+          {/* Mobile Layout — 72px bar: logo left, three-line toggle right.
+              Capped at the same 576px column as the mobile page content, so
+              on tablets (768–1023) the logo and toggle line up with it. */}
+          <div className="lg:hidden mx-auto max-w-xl flex h-12 items-center justify-between">
             {/* Logo */}
             <Link href="/" className="block">
               <span className="font-serif text-3xl tracking-widest">RUTH</span>
@@ -128,30 +130,32 @@ const Navigation = () => {
           </div>
 
           {/* Desktop Layout */}
-          {/* Item margins are measured from design/mobile-menu.png (1280px
-              frame). The design's gaps are not uniform, and the group sits
-              3.5px left of centre (pr-[7px]). */}
-          <div className="hidden lg:flex h-9 items-center justify-center pr-[7px]">
+          {/* Item margins are in design units (--u), measured from
+              design/mobile-menu.png on its 1280px frame: exact at 1280,
+              proportional below it. The design's gaps are not uniform, and
+              the group sits 3.5 units left of centre (pr-u-7). Link text
+              stays a fixed 14px so it remains readable at 1024. */}
+          <div className="hidden lg:flex h-9 items-center justify-center pr-u-7">
             {/* Left Links */}
             <Link href={leftLinks[0].href} className={desktopLinkClass}>
               {leftLinks[0].label}
             </Link>
-            <Diamond size={8.5} weight="fill" className="ml-[60px] text-charcoal" aria-hidden="true" />
-            <Link href={leftLinks[1].href} className={`ml-[58px] ${desktopLinkClass}`}>
+            <Diamond size={8.5} weight="fill" className="ml-u-60 text-charcoal" aria-hidden="true" />
+            <Link href={leftLinks[1].href} className={`ml-u-58 ${desktopLinkClass}`}>
               {leftLinks[1].label}
             </Link>
 
             {/* Center Logo */}
-            <Link href="/" className="ml-[83px] block leading-9">
+            <Link href="/" className="ml-u-83 block leading-9">
               <span className="font-serif text-3xl tracking-widest">RUTH</span>
             </Link>
 
             {/* Right Links */}
-            <Link href={rightLinks[0].href} className={`ml-[79px] ${desktopLinkClass}`}>
+            <Link href={rightLinks[0].href} className={`ml-u-79 ${desktopLinkClass}`}>
               {rightLinks[0].label}
             </Link>
-            <Diamond size={8.5} weight="fill" className="ml-[58px] text-charcoal" aria-hidden="true" />
-            <Link href={rightLinks[1].href} className={`ml-[57px] ${desktopLinkClass}`}>
+            <Diamond size={8.5} weight="fill" className="ml-u-58 text-charcoal" aria-hidden="true" />
+            <Link href={rightLinks[1].href} className={`ml-u-57 ${desktopLinkClass}`}>
               {rightLinks[1].label}
             </Link>
           </div>
@@ -174,17 +178,24 @@ const Navigation = () => {
             transition={transitions.section}
             className="fixed inset-0 z-50 h-dvh overflow-y-auto bg-ivory lg:hidden"
           >
-            {/* Close Button — 20px X, inset 20px from top/right */}
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={closeMenu}
-              className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center text-charcoal"
-              aria-label="Close menu"
-            >
-              {/* size 34 → 20px glyph, matching the design */}
-              <X size={34} weight="thin" aria-hidden="true" />
-            </button>
+            {/* Close Button — 20px X. Positioned in the same column as the
+                header bar, so it sits over the toggle: at 390px that is 20px
+                from the top/right, as in the design; on tablets it follows
+                the 576px column. */}
+            <div className="luxury-container">
+              <div className="relative mx-auto max-w-xl">
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={closeMenu}
+                  className="absolute top-2 -right-4 w-11 h-11 flex items-center justify-center text-charcoal"
+                  aria-label="Close menu"
+                >
+                  {/* size 34 → 20px glyph, matching the design */}
+                  <X size={34} weight="thin" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
 
             {/* Menu Links — 80px rhythm */}
             <nav aria-label="Mobile" className="pt-44 pb-16">
