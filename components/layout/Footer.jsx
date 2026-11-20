@@ -80,7 +80,7 @@ const FooterNav = () => (
   </nav>
 );
 
-// Hidden entirely while every handle in lib/business.js is still "TODO"
+// Hidden entirely while every social in lib/business.js is still "TODO"
 const Socials = () =>
   socialLinks.length > 0 ? (
     <div>
