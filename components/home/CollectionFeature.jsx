@@ -3,6 +3,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import SansDigits from "@/components/ui/SansDigits";
 import {
   imageReveal,
   transitions,
@@ -121,7 +122,7 @@ const FeatureContent = ({ view }) => (
       className="space-y-8"
     >
       <h3 className="font-serif text-4xl lg:text-5xl leading-tight tracking-wide">
-        {view.styleName}
+        <SansDigits>{view.styleName}</SansDigits>
       </h3>
 
       {view.product && (

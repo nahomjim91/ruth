@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import TileGrid from "@/components/products/TileGrid";
+import SansDigits from "@/components/ui/SansDigits";
 import {
   categories,
   getCategory,
@@ -38,13 +39,17 @@ export default async function CategoryPage({ params }) {
     <div className="luxury-container pt-10 pb-20 lg:pt-u-55 lg:pb-0">
       {/* Mobile intro */}
       <header className="lg:hidden mx-auto max-w-xl text-center mb-12">
-        <h1 className="font-serif text-5xl leading-tight">{category.name}</h1>
+        <h1 className="font-serif text-5xl leading-tight">
+          <SansDigits>{category.name}</SansDigits>
+        </h1>
         <p className="mt-4 text-lg leading-relaxed">{category.description}</p>
       </header>
 
       {/* Desktop intro */}
       <header className="hidden lg:block text-center mb-u-126">
-        <h1 className="font-serif text-u-93 leading-none">{category.name}</h1>
+        <h1 className="font-serif text-u-93 leading-none">
+          <SansDigits>{category.name}</SansDigits>
+        </h1>
         <p className="mx-auto mt-u-11 max-w-u-860 text-u-36 leading-u-53">
           {category.description}
         </p>

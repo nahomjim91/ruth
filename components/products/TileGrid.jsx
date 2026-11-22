@@ -3,6 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import SansDigits from "@/components/ui/SansDigits";
 import {
   fadeUp,
   imageHover,
@@ -36,7 +37,9 @@ const Tile = ({ item, linkLabel, sizes, titleClass, linkClass }) => (
         </motion.div>
       </div>
     </Link>
-    <h2 className={titleClass}>{item.name}</h2>
+    <h2 className={titleClass}>
+      <SansDigits>{item.name}</SansDigits>
+    </h2>
     <div className="mt-auto">
       <Link href={item.href} className={linkClass} aria-label={`${linkLabel} ${item.name}`}>
         {linkLabel}
@@ -45,9 +48,10 @@ const Tile = ({ item, linkLabel, sizes, titleClass, linkClass }) => (
   </motion.li>
 );
 
-// All tile titles share one size: 37 design units (the designs use 40, which
-// let "TAPE-IN EXTENSIONS" spill past its 343-unit column). Category names fit
-// one line; product names are longer, so they wrap onto balanced lines.
+// All tile titles share one size: 33 design units (the designs use 40). The
+// longest category name, "CLOSURES & FRONTALS", needs 33 to stay on one line
+// in its 343-unit column. Category names fit one line; product names are
+// longer, so they wrap onto balanced lines.
 const TITLE_WRAP = {
   nowrap: "whitespace-nowrap",
   balance: "text-balance",
@@ -56,9 +60,16 @@ const TITLE_WRAP = {
 /**
  * Category / product grid shared by /products and /products/[category].
  * Shows 9 tiles at a time; ( MORE ) reveals the next 9 and is hidden
- * once everything is visible.
+ * once everything is visible. mobileColumns: 1 (default) or 2.
  */
-const TileGrid = ({ items, linkLabel, titleWrap = "balance", desktopGridClass = "" }) => {
+const TileGrid = ({
+  items,
+  linkLabel,
+  titleWrap = "balance",
+  desktopGridClass = "",
+  mobileColumns = 1,
+}) => {
+  const twoUp = mobileColumns === 2;
   const wrapClass = TITLE_WRAP[titleWrap];
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const visible = items.slice(0, visibleCount);
@@ -78,17 +89,28 @@ const TileGrid = ({ items, linkLabel, titleWrap = "balance", desktopGridClass = 
 
   return (
     <>
-      {/* Mobile Layout — single column */}
+      {/* Mobile Layout — one column, or two (mobileColumns={2}) with
+          smaller titles and links */}
       <div className="lg:hidden mx-auto max-w-xl">
-        <motion.ul {...reveal} variants={staggerContainer} className="space-y-14">
+        <motion.ul
+          {...reveal}
+          variants={staggerContainer}
+          className={twoUp ? "grid grid-cols-2 gap-x-4 gap-y-10" : "space-y-14"}
+        >
           {visible.map((item) => (
             <Tile
               key={item.key}
               item={item}
               linkLabel={linkLabel}
-              sizes="(min-width: 640px) 576px, 100vw"
-              titleClass={`mt-5 font-serif text-u-28 leading-[1.15] uppercase text-balance`}
-              linkClass="mt-4 inline-block text-lg font-light uppercase text-stone underline decoration-1 underline-offset-[6px] hover:opacity-70 transition-opacity duration-200"
+              sizes={twoUp ? "(min-width: 640px) 280px, 50vw" : "(min-width: 640px) 576px, 100vw"}
+              titleClass={
+                twoUp
+                  ? "mt-3 font-serif text-base leading-[1.2] uppercase text-balance"
+                  : "mt-5 font-serif text-u-28 leading-[1.15] uppercase text-balance"
+              }
+              linkClass={`inline-block font-light uppercase text-stone underline decoration-1 hover:opacity-70 transition-opacity duration-200 ${
+                twoUp ? "mt-2 text-sm underline-offset-4" : "mt-4 text-lg underline-offset-[6px]"
+              }`}
             />
           ))}
         </motion.ul>
@@ -110,7 +132,7 @@ const TileGrid = ({ items, linkLabel, titleWrap = "balance", desktopGridClass = 
               item={item}
               linkLabel={linkLabel}
               sizes="(min-width: 1280px) 343px, 30vw"
-              titleClass={`mt-u-21 font-serif text-u-37 leading-[1.15] uppercase ${wrapClass}`}
+              titleClass={`mt-u-21 font-serif text-u-33 leading-[1.15] uppercase ${wrapClass}`}
               linkClass="mt-u-16 inline-block text-u-26 leading-none font-light uppercase text-stone underline decoration-1 underline-offset-[7px] hover:opacity-70 transition-opacity duration-200"
             />
           ))}

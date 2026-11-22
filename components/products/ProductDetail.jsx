@@ -5,22 +5,45 @@ import Image from "next/image";
 import Link from "next/link";
 import { fadeOnly, fadeUp, imageHover, transitions } from "@/lib/motion-variants";
 import { AccordionItem } from "@/components/ui/Accordion";
-import { policies } from "@/lib/business";
-import { categoryPath } from "@/lib/catalog";
+import SansDigits from "@/components/ui/SansDigits";
+import { faq } from "@/lib/business";
+import { categoryPath, optionLabels } from "@/lib/catalog";
 
 /* ---------------------------------------------------------
-   Option groups, in display order. Chip sizing per group is
-   taken from design/product-details.png (desktop).
+   Option groups. Each product lists its own options, in
+   display order; headings come from optionLabels. Desktop chip
+   layouts for length, density and cap size are taken from
+   design/product-details.png; any other option (lace, texture,
+   bundles, weight, pack) uses an even grid sized to fit the
+   451-unit info column. Colour keeps its swatch style.
    --------------------------------------------------------- */
 
-const OPTION_GROUPS = [
-  { key: "length", label: "Length", desktop: "flex gap-u-10", chip: "w-u-69" },
-  { key: "density", label: "Density", desktop: "grid grid-cols-4 gap-u-10", chip: "w-full" },
-  { key: "color", label: "Color" },
-  { key: "capSize", label: "Cap Size", desktop: "flex gap-u-10", chip: "flex-auto px-u-38" },
-];
-
 const optionValue = (option) => (typeof option === "string" ? option : option.name);
+
+const DESKTOP_LAYOUTS = {
+  // 69-unit chips, 5 per row in the 451-unit column
+  length: { desktop: "flex flex-wrap gap-u-10", chip: "w-u-69" },
+  density: { desktop: "grid grid-cols-4 gap-u-10", chip: "w-full" },
+  capSize: { desktop: "flex gap-u-10", chip: "flex-auto px-u-38" },
+};
+
+const GRID_COLS = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3", 4: "grid-cols-4" };
+
+// Short values (e.g. "3 Bundles") sit on one row; longer ones
+// (e.g. "13x4 HD Lace", "120g (7 pieces)") go two per row.
+const defaultLayout = (options) => {
+  const short = options.length <= 4 && options.every((o) => optionValue(o).length <= 10);
+  const cols = short ? options.length : Math.min(options.length, 2);
+  return { desktop: `grid ${GRID_COLS[cols]} gap-u-10`, chip: "w-full px-u-12" };
+};
+
+const optionGroups = (product) =>
+  Object.entries(product.options).map(([key, options]) => ({
+    key,
+    label: optionLabels[key] ?? key,
+    options,
+    ...(key === "color" ? {} : DESKTOP_LAYOUTS[key] ?? defaultLayout(options)),
+  }));
 
 const formatPrice = (price) =>
   new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(price);
@@ -50,16 +73,19 @@ const Breadcrumb = ({ category, product, className = "" }) => (
           href={categoryPath(category.slug)}
           className="hover:opacity-70 transition-opacity duration-200"
         >
-          {category.name}
+          <SansDigits>{category.name}</SansDigits>
         </Link>{" "}
         /
       </li>
-      <li aria-current="page">{product.name}</li>
+      <li aria-current="page">
+        <SansDigits>{product.name}</SansDigits>
+      </li>
     </ol>
   </nav>
 );
 
-const OptionGroup = ({ group, options, selected, onSelect, variant }) => {
+const OptionGroup = ({ group, selected, onSelect, variant }) => {
+  const { options } = group;
   const isDesktop = variant === "desktop";
   const labelClass = isDesktop
     ? "font-serif text-u-41 leading-none"
@@ -141,13 +167,13 @@ const ProductDetail = ({ product, category }) => {
   const [selection, setSelection] = useState(product.defaults);
   const carouselRef = useRef(null);
 
-  const groups = OPTION_GROUPS.filter((g) => product.options[g.key]);
+  const groups = optionGroups(product);
   const select = (key) => (value) => setSelection((s) => ({ ...s, [key]: value }));
 
   const accordions = [
     { title: "Product Details", items: product.details },
-    { title: "Shipping", items: policies.shipping },
-    { title: "Care", items: policies.care },
+    { title: "Shipping", text: faq.shipping },
+    { title: "Care", text: faq.care },
   ];
 
   const imageAlt = (i) =>
@@ -184,7 +210,7 @@ const ProductDetail = ({ product, category }) => {
               : "font-serif text-u-40 leading-[1.1]"
           }
         >
-          {product.name}
+          <SansDigits>{product.name}</SansDigits>
         </h1>
 
         {product.price !== null && (
@@ -208,7 +234,6 @@ const ProductDetail = ({ product, category }) => {
             <OptionGroup
               key={group.key}
               group={group}
-              options={product.options[group.key]}
               selected={selection[group.key]}
               onSelect={select(group.key)}
               variant={variant}
@@ -220,7 +245,7 @@ const ProductDetail = ({ product, category }) => {
 
         <div className={isDesktop ? "mt-u-38" : "mt-8"}>
           {accordions.map((a) => (
-            <AccordionItem key={a.title} title={a.title} items={a.items} variant={variant} />
+            <AccordionItem key={a.title} title={a.title} items={a.items} text={a.text} variant={variant} />
           ))}
         </div>
       </>

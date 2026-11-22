@@ -10,7 +10,7 @@ import {
 import PageHeader from "@/components/ui/PageHeader";
 import Reveal from "@/components/ui/Reveal";
 import { AccordionItem } from "@/components/ui/Accordion";
-import { business, contactLinks, policies, socialLinks } from "@/lib/business";
+import { business, contactLinks, faq, socialLinks } from "@/lib/business";
 
 export const metadata = {
   title: "Contact",
@@ -19,10 +19,10 @@ export const metadata = {
 };
 
 const FAQ = [
-  { title: "Shipping", items: policies.shipping },
-  { title: "Processing time", items: policies.processing },
-  { title: "Returns & exchanges", items: policies.returns },
-  { title: "Care", items: policies.care },
+  { title: "Shipping", text: faq.shipping },
+  { title: "Processing time", text: faq.processingTime },
+  { title: "Returns & exchanges", text: faq.returns },
+  { title: "Care", text: faq.care },
 ];
 
 const SOCIAL_ICONS = { instagram: InstagramLogo, facebook: FacebookLogo, tiktok: TiktokLogo };
@@ -111,7 +111,7 @@ const Faq = ({ desktop }) => (
     </h2>
     <div className={desktop ? "mt-u-30" : "mt-5"}>
       {FAQ.map((item) => (
-        <AccordionItem key={item.title} title={item.title} items={item.items} variant={desktop ? "desktop" : "mobile"} />
+        <AccordionItem key={item.title} title={item.title} items={item.items} text={item.text} variant={desktop ? "desktop" : "mobile"} />
       ))}
     </div>
   </div>

@@ -9,8 +9,9 @@ import { fadeOnly, transitions } from "@/lib/motion-variants";
  * motion rules). Used by the product page and the contact FAQ.
  * variant: "desktop" (design-unit sizes from product-details.png) | "mobile"
  * items: array of strings, rendered as a list
+ * text: a paragraph, rendered instead of a list (FAQ answers)
  */
-export const AccordionItem = ({ title, items, variant }) => {
+export const AccordionItem = ({ title, items, text, variant }) => {
   const [open, setOpen] = useState(false);
   const isDesktop = variant === "desktop";
   const Icon = open ? Minus : Plus;
@@ -29,7 +30,21 @@ export const AccordionItem = ({ title, items, variant }) => {
         <Icon size={isDesktop ? 25 : 22} weight="thin" aria-hidden="true" />
       </button>
       <AnimatePresence initial={false}>
-        {open && (
+        {open && text && (
+          <motion.p
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            variants={fadeOnly}
+            transition={transitions.subtle}
+            className={`pb-6 font-light leading-relaxed ${
+              isDesktop ? "pl-u-15 pr-u-13 text-lg" : "px-3 text-base"
+            }`}
+          >
+            {text}
+          </motion.p>
+        )}
+        {open && !text && (
           <motion.ul
             initial="hidden"
             animate="visible"
