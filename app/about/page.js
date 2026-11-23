@@ -50,13 +50,13 @@ const STANDARDS = [
 
 // PLACEHOLDER images: swap for Ruth's own photos when they arrive
 const PORTRAIT = {
-  src: "/images/models/soft-waves-portrait.png",
-  alt: "Portrait of Ruth Michael, founder of RUTH",
+  src: "/images/products/body-wave-lace-front-wig-model-2.jpg",
+  alt: "Portrait of a model with long, soft body wave human hair",
 };
 const MOSAIC = [
-  { src: "/images/models/curly-portrait.png", alt: "Ruth wearing voluminous curly human hair" },
-  { src: "/images/models/straight-hair-model.png", alt: "Ruth wearing a sleek straight human hair unit" },
-  { src: "/images/models/wavy-hair-model.png", alt: "Ruth wearing soft body wave human hair" },
+  { src: "/images/products/water-wave-closure-wig-model-2.jpg", alt: "Model smiling, wearing water wave human hair" },
+  { src: "/images/products/straight-full-lace-wig-model-2.jpg", alt: "Model wearing a sleek straight human hair unit" },
+  { src: "/images/products/loose-wave-glueless-wig-model-2.jpg", alt: "Model wearing soft, loose wave human hair" },
 ];
 
 /* ---------------------------------------------------------

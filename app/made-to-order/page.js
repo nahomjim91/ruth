@@ -20,8 +20,8 @@ const STEPS = [
 ];
 
 const PORTRAIT = {
-  src: "/images/models/curly-portrait.png",
-  alt: "Portrait of a model with voluminous, natural curly human hair",
+  src: "/images/products/kinky-curly-glueless-wig-model-2.jpg",
+  alt: "Portrait of a model with voluminous, natural kinky curly human hair",
 };
 
 const formCategories = categories.map(({ slug, name }) => ({ slug, name }));

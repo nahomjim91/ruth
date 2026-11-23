@@ -4,10 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { imageReveal, transitions, fadeUp, fadeOnly } from "@/lib/motion-variants";
 
-const PORTRAIT_SRC = "/images/models/curly-portrait.png";
-const PORTRAIT_ALT = "Portrait of a model with voluminous, natural curly human hair";
-const PRODUCT_SRC = "/images/products/deep-curls-product.png";
-const PRODUCT_ALT = "RUTH deep curls human hair, shown in its signature packaging";
+const PORTRAIT_SRC = "/images/products/deep-wave-360-lace-wig-model-2.jpg";
+const PORTRAIT_ALT = "Portrait of a model with full, defined deep wave human hair";
+const PRODUCT_SRC = "/images/products/kinky-curly-raw-hair-bundle-product.jpg";
+const PRODUCT_ALT = "Three RUTH kinky curly raw hair bundles";
 
 const BODY_COPY =
   "Each made-to-order piece is crafted with care, allowing for thoughtful construction and a more personal fit. Designed for those who value precision, patience, and lasting quality.";
