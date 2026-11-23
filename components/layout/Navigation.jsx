@@ -34,6 +34,9 @@ const Logo = ({ className }) => (
   <span className={`font-script whitespace-nowrap text-lavender ${className}`}>{business.name}</span>
 );
 
+// This branch is a website concept, not Ma Hair's official site
+const DEMO_NOTICE = "Website concept prepared for Ma Hair — not the official site.";
+
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef(null);
@@ -109,6 +112,11 @@ const Navigation = () => {
         className="fixed top-0 left-0 right-0 z-50 bg-page"
       >
         {/* Mobile bar is 72px; desktop bar is 106px (35 + 36 + 35) */}
+        {/* Concept notice: a 32px strip above the bar on every page */}
+        <p className="flex h-8 items-center justify-center bg-night px-4 text-center text-[11px] leading-tight tracking-wide text-ivory sm:text-xs">
+          {DEMO_NOTICE}
+        </p>
+
         <nav className="luxury-container py-3 lg:py-[35px]" aria-label="Main">
           {/* Mobile Layout — 72px bar: logo left, three-line toggle right.
               Capped at the same 576px column as the mobile page content, so
@@ -184,7 +192,8 @@ const Navigation = () => {
         </nav>
       </motion.header>
 
-      {/* Mobile Menu Overlay — matches design/mobile-menu.png */}
+      {/* Mobile Menu Overlay — matches design/mobile-menu.png; starts below
+          the 32px notice so the notice stays visible */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
@@ -198,7 +207,7 @@ const Navigation = () => {
             exit="exit"
             variants={navOverlay}
             transition={transitions.section}
-            className="fixed inset-0 z-50 h-dvh overflow-y-auto bg-page lg:hidden"
+            className="fixed inset-x-0 top-8 bottom-0 z-50 overflow-y-auto bg-page lg:hidden"
           >
             {/* Close Button — 20px X. Positioned in the same column as the
                 header bar, so it sits over the toggle: at 390px that is 20px
@@ -240,7 +249,8 @@ const Navigation = () => {
       </AnimatePresence>
 
       {/* Spacer to prevent content from hiding under fixed nav */}
-      <div className="h-18 lg:h-[106px]" aria-hidden="true" />
+      {/* Notice (32px) + bar (72px mobile, 106px desktop) */}
+      <div className="h-[104px] lg:h-[138px]" aria-hidden="true" />
     </>
   );
 };

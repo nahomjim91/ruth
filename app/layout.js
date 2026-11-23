@@ -69,6 +69,8 @@ export const metadata = {
   },
   description:
     "Ma Hair: luxury human hair wigs, bundles and extensions, ordered personally on Telegram or WhatsApp. Visit us at South Gate Plaza, Bole, Addis Ababa.",
+  // Concept site, not the official one: keep it out of search results
+  robots: { index: false, follow: false },
 };
 
 export const viewport = {

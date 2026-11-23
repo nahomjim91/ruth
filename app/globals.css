@@ -111,14 +111,14 @@
     scroll-behavior: smooth;
     overflow-x: hidden;
     color-scheme: light;
-    /* Keep anchor targets clear of the fixed header (72px mobile bar) */
-    scroll-padding-top: 72px;
+    /* Keep anchor targets clear of the fixed header (32px notice + 72px mobile bar) */
+    scroll-padding-top: 104px;
   }
 
   @media (min-width: 1024px) {
     html {
-      /* 106px desktop header */
-      scroll-padding-top: 106px;
+      /* 32px notice + 106px desktop bar */
+      scroll-padding-top: 138px;
     }
   }
 
