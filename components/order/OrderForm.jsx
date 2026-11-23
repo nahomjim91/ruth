@@ -1,4 +1,5 @@
 import { TelegramLogo, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import { business } from "@/lib/business";
 
 /* ---------------------------------------------------------
    ORDER FORM — layout only (Phase 3B)
@@ -9,7 +10,7 @@ import { TelegramLogo, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 
 const labelClass = "block font-sans text-sm tracking-widest uppercase font-medium";
 const fieldClass =
-  "mt-3 block w-full rounded-[5px] border border-line bg-ivory px-4 text-base font-light text-charcoal placeholder:text-charcoal/40 outline-none transition-colors duration-200 focus:border-charcoal lg:text-u-20";
+  "mt-3 block w-full rounded-[5px] border border-line bg-page px-4 text-base font-light text-ink placeholder:text-stone outline-none transition-colors duration-200 focus:border-lavender-deep lg:text-u-20";
 const inputClass = `${fieldClass} h-12 lg:h-u-56`;
 
 const Field = ({ id, label, required, children }) => (
@@ -84,25 +85,25 @@ const OrderForm = ({ mode = "custom", categories = [] }) => {
       </div>
 
       <p id="order-form-note" className="text-sm font-light leading-relaxed text-stone">
-        * Required. Your details are sent to RUTH so we can reply to your order in chat.
+        * Required. Your details are sent to {business.name} so we can reply to your order in chat.
       </p>
 
-      {/* Phase 4 wires these buttons */}
+      {/* Phase 4 wires these buttons. Telegram is the primary channel. */}
       {/* Stacked: the labels are too long to sit side by side in the form column */}
       <div className="grid gap-3 lg:gap-u-16">
         <button
           type="button"
-          className="flex h-14 items-center justify-center gap-3 rounded-[3px] border border-sand-line bg-sand font-serif text-xl uppercase hover:opacity-80 transition-opacity duration-200 lg:h-u-65 lg:text-u-24"
-        >
-          <WhatsappLogo size={24} weight="light" aria-hidden="true" />
-          Continue on WhatsApp
-        </button>
-        <button
-          type="button"
-          className="flex h-14 items-center justify-center gap-3 rounded-[3px] border border-charcoal font-serif text-xl uppercase hover:bg-charcoal hover:text-ivory transition-colors duration-200 lg:h-u-65 lg:text-u-24"
+          className="flex h-14 items-center justify-center gap-3 rounded-[3px] border border-lavender-deep bg-lavender-deep font-serif text-xl uppercase text-page hover:bg-lavender-dark hover:border-lavender-dark transition-colors duration-200 lg:h-u-65 lg:text-u-24"
         >
           <TelegramLogo size={24} weight="light" aria-hidden="true" />
           Continue on Telegram
+        </button>
+        <button
+          type="button"
+          className="flex h-14 items-center justify-center gap-3 rounded-[3px] border border-lavender-deep text-lavender-deep font-serif text-xl uppercase hover:bg-lavender-deep hover:text-page transition-colors duration-200 lg:h-u-65 lg:text-u-24"
+        >
+          <WhatsappLogo size={24} weight="light" aria-hidden="true" />
+          Continue on WhatsApp
         </button>
       </div>
     </form>

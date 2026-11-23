@@ -12,10 +12,10 @@ import {
 const PORTRAIT_SRC = "/images/models/curly-portrait.png";
 const PORTRAIT_ALT = "Portrait of a model with voluminous, natural curly human hair";
 const PRODUCT_SRC = "/images/products/deep-curls-product.png";
-const PRODUCT_ALT = "RUTH deep curls human hair, shown in its signature packaging";
+const PRODUCT_ALT = "Ma Hair deep curls human hair, shown in its packaging";
 
 const ctaClass =
-  "inline-block text-sm tracking-[0.25em] font-light uppercase hover:opacity-70 transition-opacity duration-200";
+  "inline-block text-sm tracking-[0.25em] font-light uppercase text-lavender-deep hover:text-lavender-dark transition-colors duration-200";
 
 // showCta: hide the ( About Us ) link when this section is used on /about
 const BioSection = ({ showCta = true }) => {
@@ -102,7 +102,7 @@ const BioSection = ({ showCta = true }) => {
             </h3>
 
             <p className="text-base font-light leading-relaxed">
-              RUTH offers meticulously sourced human hair, crafted to feel
+              Ma Hair offers meticulously sourced human hair, crafted to feel
               effortless and natural. Designed for longevity, softness, and
               movement, each piece reflects a refined balance of beauty and
               intention. Hair that adapts to you — never the other way around.
@@ -161,7 +161,7 @@ const BioSection = ({ showCta = true }) => {
                 </h3>
 
                 <p className="text-lg font-light leading-relaxed">
-                  RUTH offers meticulously sourced human hair, crafted to feel
+                  Ma Hair offers meticulously sourced human hair, crafted to feel
                   effortless and natural. Designed for longevity, softness, and
                   movement, each piece reflects a refined balance of beauty and
                   intention. Hair that adapts to you — never the other way

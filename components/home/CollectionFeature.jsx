@@ -27,7 +27,7 @@ const EMPTY_MESSAGE =
   "We don't have a ready-made piece in this combination right now. Reach out and we'll help you find the right match.";
 
 const linkClass =
-  "inline-block text-sm tracking-[0.25em] font-light uppercase hover:opacity-70 transition-opacity duration-200";
+  "inline-block text-sm tracking-[0.25em] font-light uppercase text-lavender-deep hover:text-lavender-dark transition-colors duration-200";
 const labelClass = "font-sans text-sm tracking-widest uppercase mb-6 font-medium";
 
 const reveal = {
@@ -53,7 +53,7 @@ const CategoryList = ({ title, items, selected, onSelect, listClassName = "" }) 
             className={`text-left font-light tracking-wide transition-all duration-200 cursor-pointer ${
               selected === item.slug
                 ? "underline underline-offset-4"
-                : "text-charcoal/40 hover:text-charcoal/70"
+                : "text-stone hover:text-lavender-deep"
             }`}
           >
             {item.name}
@@ -205,7 +205,7 @@ const CollectionFeature = () => {
             className="text-center mb-16"
           >
             <h2 className="font-serif text-6xl md:text-7xl leading-tight tracking-wide">
-              THE RUTH
+              THE MA
             </h2>
             <h2 className="font-serif text-6xl md:text-7xl leading-tight tracking-wide mb-8">
               COLLECTION
@@ -244,7 +244,7 @@ const CollectionFeature = () => {
             className="text-left ml-10 mb-12"
           >
             <h2 className="font-serif text-8xl leading-tight tracking-wide">
-              THE RUTH
+              THE MA
             </h2>
             <h2 className="font-serif text-8xl leading-tight tracking-wide ml-30">
               COLLECTION

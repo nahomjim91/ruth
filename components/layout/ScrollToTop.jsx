@@ -16,7 +16,7 @@ import { usePathname } from "next/navigation";
  * of each entry is kept in memory, keyed by it.
  */
 
-const KEY = "__ruthScrollKey";
+const KEY = "__scrollKey";
 const positions = new Map(); // history-entry key → scrollY
 let pendingRestore = null; // set by popstate, consumed by the next route change
 let restoring = false; // don't record scroll events while restoring

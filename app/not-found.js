@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 const ctaClass =
-  "inline-block text-sm tracking-[0.25em] font-light uppercase hover:opacity-70 transition-opacity duration-200";
+  "inline-block text-sm tracking-[0.25em] font-light uppercase text-lavender-deep hover:text-lavender-dark transition-colors duration-200";
 
 export default function NotFound() {
   return (
@@ -18,7 +18,7 @@ export default function NotFound() {
               fill
               sizes="112px"
               src="/images/products/deep-curls-product.png"
-              alt="RUTH deep curls human hair, shown in its signature packaging"
+              alt="Ma Hair deep curls human hair, shown in its packaging"
               className="object-cover"
             />
           </div>

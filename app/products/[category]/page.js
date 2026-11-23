@@ -5,6 +5,7 @@ import {
   categories,
   getCategory,
   getProductsByCategory,
+  isPriceOnRequest,
   productPath,
 } from "@/lib/catalog";
 
@@ -33,6 +34,7 @@ export default async function CategoryPage({ params }) {
     name: product.name,
     image: product.images[0],
     alt: `Model wearing the ${product.name}`,
+    priceOnRequest: isPriceOnRequest(product),
   }));
 
   return (

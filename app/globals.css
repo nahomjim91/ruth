@@ -4,9 +4,6 @@
    CSS VARIABLES
 -------------------------------- */
 :root {
-  --ivory: #fffff0;
-  --charcoal: #2b2b2b;
-  --card-bg: #f2efe8;
 
   /* ----------------------------------------------------------
      LAYOUT SYSTEM
@@ -35,14 +32,22 @@
    TAILWIND THEME CONFIGURATION
 -------------------------------- */
 @theme {
-  /* Colors */
-  --color-ivory: #fffff0;
-  --color-charcoal: #2b2b2b;
-  --color-card-bg: #f2efe8;
-  --color-stone: #555552;      /* secondary links (EXPLORE / DETAILS) */
-  --color-line: #d5d5c9;       /* chip and accordion borders */
-  --color-sand: #e3d6c8;       /* CONTACT FOR ORDER button */
-  --color-sand-line: #bfb5a9;  /* CONTACT FOR ORDER border */
+  /* Colors — Ma Hair: white, soft ivory, lavender and charcoal.
+     Named by role. Contrast (WCAG AA):
+       ink on page 14.2:1 · stone on page 6.7:1
+       lavender-deep text on page 6.3:1, white on lavender-deep 6.3:1
+       lavender (#8b87b8) on page 3.4:1: hairlines, borders, icons and
+       large text (logo) only, never body-size text. */
+  --color-page: #ffffff;            /* page background */
+  --color-ivory: #faf8f3;           /* soft ivory sections */
+  --color-ink: #2b2b2b;             /* charcoal body text */
+  --color-card-bg: #f4f1ea;         /* image and tile backgrounds */
+  --color-stone: #5e5c58;           /* secondary text */
+  --color-line: #8b87b8;            /* lavender hairlines, chip and accordion borders */
+  --color-lavender: #8b87b8;        /* brand lavender: logo, diamonds, accents */
+  --color-lavender-deep: #5f5a8f;   /* links and buttons (white text on it) */
+  --color-lavender-dark: #4d4878;   /* hover */
+  --color-night: #36324f;           /* deep lavender footer */
   --font-sans: var(--font-helvetica);
   --font-serif: var(--font-rhiffiral);
 }
@@ -67,11 +72,16 @@
     padding-right: var(--gutter-mobile);
   }
   .font-sans {
-    font-family: var(--font-helvetica);
+    font-family: var(--font-helvetica), sans-serif;
   }
 
   .font-serif {
-    font-family: var(--font-rhiffiral);
+    font-family: var(--font-rhiffiral), serif;
+  }
+
+  /* TEMPORARY: logo wordmark only (Pinyon Script) */
+  .font-script {
+    font-family: var(--font-pinyon), cursive;
   }
 
   /* Matches the site-wide mobile → desktop switch at lg (1024px):
@@ -99,6 +109,7 @@
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
+    color-scheme: light;
     /* Keep anchor targets clear of the fixed header (72px mobile bar) */
     scroll-padding-top: 72px;
   }
@@ -112,14 +123,19 @@
 
 
   body {
-    background-color: var(--color-ivory);
-    color: var(--color-charcoal);
+    background-color: var(--color-page);
+    color: var(--color-ink);
     /* Reference the next/font variable directly: it is defined on <body>,
        so --font-sans (declared on :root) can't resolve it. */
     font-family: var(--font-helvetica), sans-serif;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-lavender-deep);
+    color: var(--color-page);
   }
 
   h1,

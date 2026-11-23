@@ -24,7 +24,7 @@ const socialMeta = {
 };
 
 const FOOTER_COPY =
-  "Every order is placed personally through WhatsApp or Telegram. Shipped from Winnipeg, Canada.";
+  "Every order is placed personally through Telegram or WhatsApp. Visit us at South Gate Plaza, Bole, Addis Ababa.";
 
 const currentYear = new Date().getFullYear();
 
@@ -56,7 +56,7 @@ const ProductTile = () => (
       fill
       sizes="168px"
       src="/images/products/deep-curls-product.png"
-      alt="RUTH deep curls human hair, shown in its signature packaging"
+      alt="Ma Hair deep curls human hair, shown in its packaging"
       className="object-cover"
     />
   </div>
@@ -112,7 +112,7 @@ const Socials = () =>
 
 const Footer = () => {
   return (
-    <footer className="bg-charcoal text-white py-16 lg:py-24">
+    <footer className="bg-night text-ivory py-16 lg:py-24">
       <div className="luxury-container">
         {/* Mobile Layout */}
         <div className="lg:hidden mx-auto max-w-xl space-y-12">

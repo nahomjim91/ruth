@@ -7,7 +7,7 @@ import { categories } from "@/lib/catalog";
 export const metadata = {
   title: "Made to Order",
   description:
-    "Request a made-to-order human hair piece from RUTH: tell us the texture, length and colour you'd like and we'll confirm it with you personally.",
+    "Request a made-to-order human hair piece from Ma Hair: tell us the texture, length and colour you'd like and we'll confirm it with you personally.",
 };
 
 const INTRO =
@@ -15,8 +15,9 @@ const INTRO =
 
 const STEPS = [
   { title: "Tell us what you'd like", body: "Choose a category and describe the texture, length, colour and fit you have in mind." },
-  { title: "We confirm it with you", body: "We reply personally on WhatsApp or Telegram to agree the details, price and timeline." },
-  { title: "Crafted and shipped", body: "Your piece is made for you and shipped from Winnipeg, Canada." },
+  { title: "We confirm it with you", body: "We reply personally on Telegram or WhatsApp to agree the details, price and timeline." },
+  // PLACEHOLDER: pickup and delivery, pending the store's confirmation
+  { title: "Crafted and ready", body: "Your piece is made for you, ready to collect from our Bole store or delivered across Addis Ababa." },
 ];
 
 const PORTRAIT = {

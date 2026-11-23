@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- TEMPORARY: Ma Hair "M" monogram in a lavender circle, until the real logo arrives -->
+  <circle cx="32" cy="32" r="32" fill="#8b87b8"/>
+  <circle cx="32" cy="32" r="28.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.7"/>
+  <path fill="#ffffff" d="M15.5 44.5v-1.3c1.8-.2 2.5-.8 2.5-2.8V23.6c0-2-.7-2.6-2.5-2.8v-1.3h7.7L30.6 37.4l7.2-17.9h7.6v1.3c-1.8.2-2.5.8-2.5 2.8v16.8c0 2 .7 2.6 2.5 2.8v1.3H35.6v-1.3c1.9-.2 2.5-.8 2.5-2.8V25.6L29.5 45.6h-1L20.3 25.4v15c0 2 .7 2.6 2.5 2.8v1.3z"/>
+</svg>

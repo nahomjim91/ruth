@@ -7,13 +7,13 @@ import { imageReveal, transitions, fadeUp, fadeOnly } from "@/lib/motion-variant
 const PORTRAIT_SRC = "/images/models/curly-portrait.png";
 const PORTRAIT_ALT = "Portrait of a model with voluminous, natural curly human hair";
 const PRODUCT_SRC = "/images/products/deep-curls-product.png";
-const PRODUCT_ALT = "RUTH deep curls human hair, shown in its signature packaging";
+const PRODUCT_ALT = "Ma Hair deep curls human hair, shown in its packaging";
 
 const BODY_COPY =
   "Each made-to-order piece is crafted with care, allowing for thoughtful construction and a more personal fit. Designed for those who value precision, patience, and lasting quality.";
 
 const ctaClass =
-  "inline-block text-sm tracking-[0.25em] font-light uppercase hover:opacity-70 transition-opacity duration-200";
+  "inline-block text-sm tracking-[0.25em] font-light uppercase text-lavender-deep hover:text-lavender-dark transition-colors duration-200";
 
 const MadeToOrderSection = () => {
   return (

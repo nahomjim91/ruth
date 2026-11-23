@@ -11,7 +11,7 @@ import {
 } from "@/lib/motion-variants";
 
 const ctaClass =
-  "inline-block text-sm font-light uppercase hover:opacity-70 transition-opacity duration-200";
+  "inline-block text-sm font-light uppercase text-lavender-deep hover:text-lavender-dark transition-colors duration-200";
 
 const HeroSection = () => {
   return (
@@ -38,7 +38,7 @@ const HeroSection = () => {
               priority
               sizes="(min-width: 640px) 576px, 100vw"
               src="/images/models/deep-waves-model.png"
-              alt="Model wearing long, deep wave human hair from RUTH"
+              alt="Model wearing long, deep wave human hair from Ma Hair"
               className="object-cover"
             />
           </motion.div>
@@ -112,7 +112,7 @@ const HeroSection = () => {
                 priority
                 sizes="350px"
                 src="/images/models/deep-waves-model.png"
-                alt="Model wearing long, deep wave human hair from RUTH"
+                alt="Model wearing long, deep wave human hair from Ma Hair"
                 className="object-cover"
               />
             </motion.div>

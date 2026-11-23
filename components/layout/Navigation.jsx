@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Diamond, X } from "@phosphor-icons/react";
 import { fadeOnly, navOverlay, transitions } from "@/lib/motion-variants";
 import { isJournalLive } from "@/lib/journal";
+import { business } from "@/lib/business";
 
 const ABOUT = { label: "ABOUT", href: "/about" };
 const PRODUCTS = { label: "PRODUCTS", href: "/products" };
@@ -25,7 +26,13 @@ const FOCUSABLE =
 
 // Measured from design: 14px caps, slightly negative tracking
 const desktopLinkClass =
-  "relative -top-[2px] block whitespace-nowrap text-sm leading-5 tracking-[-0.02em] font-light hover:opacity-70 transition-opacity duration-200";
+  "relative -top-[2px] block whitespace-nowrap text-sm leading-5 tracking-[-0.02em] font-light hover:text-lavender-deep transition-colors duration-200";
+
+// TEMPORARY wordmark: "Ma Hair" in Pinyon Script, brand lavender
+// (3.4:1 on white, AA for large text), until the real logo arrives
+const Logo = ({ className }) => (
+  <span className={`font-script whitespace-nowrap text-lavender ${className}`}>{business.name}</span>
+);
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -99,7 +106,7 @@ const Navigation = () => {
         animate="visible"
         variants={fadeOnly}
         transition={transitions.subtle}
-        className="fixed top-0 left-0 right-0 z-50 bg-ivory"
+        className="fixed top-0 left-0 right-0 z-50 bg-page"
       >
         {/* Mobile bar is 72px; desktop bar is 106px (35 + 36 + 35) */}
         <nav className="luxury-container py-3 lg:py-[35px]" aria-label="Main">
@@ -108,9 +115,10 @@ const Navigation = () => {
               on tablets (768–1023) the logo and toggle line up with it. */}
           <div className="lg:hidden mx-auto max-w-xl flex h-12 items-center justify-between">
             {/* Logo */}
-            <Link href="/" className="block">
-              <span className="font-serif text-3xl tracking-widest">RUTH</span>
+            <Link href="/" className="block" aria-label={`${business.name}, home`}>
+              <Logo className="text-4xl leading-none" />
             </Link>
+
 
             {/* Hamburger Button */}
             <button
@@ -127,9 +135,9 @@ const Navigation = () => {
                 className="relative -top-[1.5px] -left-[0.5px] flex h-[19px] w-[31px] flex-col justify-between"
                 aria-hidden="true"
               >
-                <span className="block h-px bg-charcoal" />
-                <span className="block h-px bg-charcoal" />
-                <span className="block h-px bg-charcoal" />
+                <span className="block h-px bg-ink" />
+                <span className="block h-px bg-ink" />
+                <span className="block h-px bg-ink" />
               </span>
             </button>
           </div>
@@ -148,15 +156,15 @@ const Navigation = () => {
               <Link href={leftLinks[0].href} className={desktopLinkClass}>
                 {leftLinks[0].label}
               </Link>
-              <Diamond size={8.5} weight="fill" className="ml-u-60 text-charcoal" aria-hidden="true" />
+              <Diamond size={8.5} weight="fill" className="ml-u-60 text-lavender" aria-hidden="true" />
               <Link href={leftLinks[1].href} className={`ml-u-57 ${desktopLinkClass}`}>
                 {leftLinks[1].label}
               </Link>
             </div>
 
             {/* Center Logo */}
-            <Link href="/" className="block leading-9">
-              <span className="font-serif text-3xl tracking-widest">RUTH</span>
+            <Link href="/" className="block leading-9" aria-label={`${business.name}, home`}>
+              <Logo className="text-u-44 leading-none" />
             </Link>
 
             {/* Right Links: starting 78 units after the logo, ◆ between links */}
@@ -164,7 +172,7 @@ const Navigation = () => {
               {rightLinks.map((link, i) => (
                 <span key={link.href} className="flex items-center">
                   {i > 0 && (
-                    <Diamond size={8.5} weight="fill" className="ml-u-58 text-charcoal" aria-hidden="true" />
+                    <Diamond size={8.5} weight="fill" className="ml-u-58 text-lavender" aria-hidden="true" />
                   )}
                   <Link href={link.href} className={`${i > 0 ? "ml-u-58" : ""} ${desktopLinkClass}`}>
                     {link.label}
@@ -190,7 +198,7 @@ const Navigation = () => {
             exit="exit"
             variants={navOverlay}
             transition={transitions.section}
-            className="fixed inset-0 z-50 h-dvh overflow-y-auto bg-ivory lg:hidden"
+            className="fixed inset-0 z-50 h-dvh overflow-y-auto bg-page lg:hidden"
           >
             {/* Close Button — 20px X. Positioned in the same column as the
                 header bar, so it sits over the toggle: at 390px that is 20px
@@ -202,7 +210,7 @@ const Navigation = () => {
                   ref={closeButtonRef}
                   type="button"
                   onClick={closeMenu}
-                  className="absolute top-2 -right-4 w-11 h-11 flex items-center justify-center text-charcoal"
+                  className="absolute top-2 -right-4 w-11 h-11 flex items-center justify-center text-ink"
                   aria-label="Close menu"
                 >
                   {/* size 34 → 20px glyph, matching the design */}
@@ -219,7 +227,7 @@ const Navigation = () => {
                     <Link
                       href={link.href}
                       onClick={closeMenu}
-                      className="block text-[18.5px] leading-7 font-light text-charcoal hover:opacity-70 transition-opacity duration-200"
+                      className="block text-[18.5px] leading-7 font-light text-ink hover:opacity-70 transition-opacity duration-200"
                     >
                       {link.label}
                     </Link>

@@ -10,12 +10,13 @@ import {
 import PageHeader from "@/components/ui/PageHeader";
 import Reveal from "@/components/ui/Reveal";
 import { AccordionItem } from "@/components/ui/Accordion";
+import VisitStore from "@/components/store/VisitStore";
 import { business, contactLinks, faq, socialLinks } from "@/lib/business";
 
 export const metadata = {
   title: "Contact",
   description:
-    "Contact RUTH on WhatsApp, Telegram, phone or email. Online only, shipped from Winnipeg, Canada.",
+    "Contact Ma Hair on Telegram or WhatsApp, or visit the store at South Gate Plaza, Bole, Addis Ababa.",
 };
 
 const FAQ = [
@@ -28,10 +29,14 @@ const FAQ = [
 const SOCIAL_ICONS = { instagram: InstagramLogo, facebook: FacebookLogo, tiktok: TiktokLogo };
 const SOCIAL_LABELS = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" };
 
+// Details still set to "TODO" in lib/business.js are hidden
+const hasChat = Boolean(contactLinks.telegram || contactLinks.whatsapp);
+const hasDirect = Boolean(contactLinks.phone || contactLinks.email);
+
 const labelClass = "font-sans text-sm tracking-widest uppercase font-medium";
 
 const ContactOptions = ({ desktop }) => {
-  const button = `flex items-center justify-center gap-3 rounded-[3px] font-serif uppercase transition-opacity duration-200 hover:opacity-80 ${
+  const button = `flex items-center justify-center gap-3 rounded-[3px] font-serif uppercase transition-colors duration-200 ${
     desktop ? "h-u-65 text-u-24" : "h-14 text-xl"
   }`;
   const row = `flex items-center gap-3 font-light hover:opacity-70 transition-opacity duration-200 ${
@@ -39,39 +44,50 @@ const ContactOptions = ({ desktop }) => {
   }`;
   return (
     <div className={desktop ? "space-y-u-48" : "space-y-10"}>
-      <div>
-        <h2 className={labelClass}>Order & enquiries</h2>
-        <div className={`mt-6 grid gap-3 ${contactLinks.telegram ? "sm:grid-cols-2" : ""}`}>
-          <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" className={`${button} border border-sand-line bg-sand`}>
-            <WhatsappLogo size={24} weight="light" aria-hidden="true" />
-            WhatsApp
-          </a>
-          {contactLinks.telegram && (
-            <a href={contactLinks.telegram} target="_blank" rel="noopener noreferrer" className={`${button} border border-charcoal`}>
-              <TelegramLogo size={24} weight="light" aria-hidden="true" />
-              Telegram
-            </a>
-          )}
+      {/* Telegram first (primary), WhatsApp second; each hidden until set */}
+      {hasChat && (
+        <div>
+          <h2 className={labelClass}>Order & enquiries</h2>
+          <div className={`mt-6 grid gap-3 ${contactLinks.telegram && contactLinks.whatsapp ? "sm:grid-cols-2" : ""}`}>
+            {contactLinks.telegram && (
+              <a href={contactLinks.telegram} target="_blank" rel="noopener noreferrer" className={`${button} border border-lavender-deep bg-lavender-deep text-page hover:border-lavender-dark hover:bg-lavender-dark`}>
+                <TelegramLogo size={24} weight="light" aria-hidden="true" />
+                Message on Telegram
+              </a>
+            )}
+            {contactLinks.whatsapp && (
+              <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" className={`${button} border border-lavender-deep text-lavender-deep hover:bg-lavender-deep hover:text-page`}>
+                <WhatsappLogo size={24} weight="light" aria-hidden="true" />
+                Message on WhatsApp
+              </a>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
-      <div>
-        <h2 className={labelClass}>Direct</h2>
-        <ul className="mt-6 space-y-4">
-          <li>
-            <a href={contactLinks.phone} className={row}>
-              <Phone size={24} weight="light" aria-hidden="true" />
-              {business.phoneDisplay}
-            </a>
-          </li>
-          <li>
-            <a href={contactLinks.email} className={row}>
-              <EnvelopeSimple size={24} weight="light" aria-hidden="true" />
-              {business.email}
-            </a>
-          </li>
-        </ul>
-      </div>
+      {hasDirect && (
+        <div>
+          <h2 className={labelClass}>Direct</h2>
+          <ul className="mt-6 space-y-4">
+            {contactLinks.phone && (
+              <li>
+                <a href={contactLinks.phone} className={row}>
+                  <Phone size={24} weight="light" aria-hidden="true" />
+                  {business.phoneDisplay}
+                </a>
+              </li>
+            )}
+            {contactLinks.email && (
+              <li>
+                <a href={contactLinks.email} className={row}>
+                  <EnvelopeSimple size={24} weight="light" aria-hidden="true" />
+                  {business.email}
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
 
       {socialLinks.length > 0 && (
         <div>
@@ -98,7 +114,7 @@ const ContactOptions = ({ desktop }) => {
       )}
 
       <p className={`font-serif uppercase ${desktop ? "text-u-22" : "text-lg"}`}>
-        Online only — {business.locationShort}
+        In store — {business.locationShort}
       </p>
     </div>
   );
@@ -119,8 +135,12 @@ const Faq = ({ desktop }) => (
 
 export default function ContactPage() {
   return (
-    <div className="luxury-container pt-10 pb-20 lg:pt-u-55 lg:pb-u-98">
-      <PageHeader title="Contact" subline="Every order is placed personally. Message us and we'll reply in chat." />
+    <>
+    <div className="luxury-container pt-10 lg:pt-u-55">
+      <PageHeader
+        title="Contact"
+        subline="Every order is placed personally. Message us or visit the store in Bole."
+      />
 
       {/* Mobile Layout */}
       <div className="lg:hidden mx-auto mt-12 max-w-xl space-y-14">
@@ -142,5 +162,8 @@ export default function ContactPage() {
         </Reveal>
       </div>
     </div>
+
+    <VisitStore className="pt-20 pb-20 lg:pt-u-140 lg:pb-u-98" />
+    </>
   );
 }

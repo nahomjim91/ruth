@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 import TileGrid from "@/components/products/TileGrid";
-import { getFeaturedProducts, productPath } from "@/lib/catalog";
+import { getFeaturedProducts, isPriceOnRequest, productPath } from "@/lib/catalog";
 
 /**
  * Home: the catalogue's featured products, in the same tile style as the
@@ -14,10 +14,11 @@ const items = getFeaturedProducts().map((product) => ({
   name: product.name,
   image: product.images[0],
   alt: `Model wearing the ${product.name}`,
+  priceOnRequest: isPriceOnRequest(product),
 }));
 
 const ctaClass =
-  "inline-block text-sm tracking-[0.25em] font-light uppercase hover:opacity-70 transition-opacity duration-200";
+  "inline-block text-sm tracking-[0.25em] font-light uppercase text-lavender-deep hover:text-lavender-dark transition-colors duration-200";
 
 const viewAll = (
   <Link href="/products" className={ctaClass}>
@@ -40,7 +41,9 @@ const FeaturedPieces = () => {
 
         {/* Desktop heading */}
         <Reveal className="hidden lg:block text-center mb-u-94">
-          <h2 className="font-serif text-u-93 leading-none uppercase">Featured Pieces</h2>
+          <h2 className="font-serif text-u-93 leading-none uppercase">
+            Featured Pieces
+          </h2>
         </Reveal>
 
         {/* TileGrid has its own mobile and desktop blocks; on desktop it ends

@@ -3,7 +3,7 @@ import { isJournalLive } from "@/lib/journal";
 
 export const metadata = {
   title: "Journal",
-  description: "Hair-care guides from RUTH.",
+  description: "Hair-care guides from Ma Hair.",
 };
 
 // Hidden until the first post exists (see lib/journal.js). The post list

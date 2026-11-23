@@ -21,9 +21,9 @@ const reveal = {
 
 /**
  * One tile: image, serif title, underlined text link.
- * `item` = { key, href, name, image, alt }
+ * `item` = { key, href, name, image, alt, priceOnRequest? }
  */
-const Tile = ({ item, linkLabel, sizes, titleClass, linkClass }) => (
+const Tile = ({ item, linkLabel, sizes, titleClass, linkClass, noteClass }) => (
   // flex column so the link sits at the bottom when a row mixes 1- and 2-line titles
   <motion.li
     variants={fadeUp}
@@ -40,6 +40,7 @@ const Tile = ({ item, linkLabel, sizes, titleClass, linkClass }) => (
     <h2 className={titleClass}>
       <SansDigits>{item.name}</SansDigits>
     </h2>
+    {item.priceOnRequest && <p className={noteClass}>Price on request</p>}
     <div className="mt-auto">
       <Link href={item.href} className={linkClass} aria-label={`${linkLabel} ${item.name}`}>
         {linkLabel}
@@ -108,7 +109,8 @@ const TileGrid = ({
                   ? "mt-3 font-serif text-base leading-[1.2] uppercase text-balance"
                   : "mt-5 font-serif text-u-28 leading-[1.15] uppercase text-balance"
               }
-              linkClass={`inline-block font-light uppercase text-stone underline decoration-1 hover:opacity-70 transition-opacity duration-200 ${
+              noteClass={`text-lavender-deep font-light tracking-wide ${twoUp ? "mt-1 text-xs" : "mt-2 text-sm"}`}
+              linkClass={`inline-block font-light uppercase text-lavender-deep underline decoration-1 hover:opacity-70 transition-opacity duration-200 ${
                 twoUp ? "mt-2 text-sm underline-offset-4" : "mt-4 text-lg underline-offset-[6px]"
               }`}
             />
@@ -133,7 +135,8 @@ const TileGrid = ({
               linkLabel={linkLabel}
               sizes="(min-width: 1280px) 343px, 30vw"
               titleClass={`mt-u-21 font-serif text-u-33 leading-[1.15] uppercase ${wrapClass}`}
-              linkClass="mt-u-16 inline-block text-u-26 leading-none font-light uppercase text-stone underline decoration-1 underline-offset-[7px] hover:opacity-70 transition-opacity duration-200"
+              noteClass="mt-u-8 text-u-18 font-light tracking-wide text-lavender-deep"
+              linkClass="mt-u-16 inline-block text-u-26 leading-none font-light uppercase text-lavender-deep underline decoration-1 underline-offset-[7px] hover:opacity-70 transition-opacity duration-200"
             />
           ))}
         </motion.ul>

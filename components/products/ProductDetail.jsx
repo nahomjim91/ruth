@@ -7,7 +7,7 @@ import { fadeOnly, fadeUp, imageHover, transitions } from "@/lib/motion-variants
 import { AccordionItem } from "@/components/ui/Accordion";
 import SansDigits from "@/components/ui/SansDigits";
 import { faq } from "@/lib/business";
-import { categoryPath, optionLabels } from "@/lib/catalog";
+import { categoryPath, isPriceOnRequest, optionLabels } from "@/lib/catalog";
 
 /* ---------------------------------------------------------
    Option groups. Each product lists its own options, in
@@ -46,14 +46,14 @@ const optionGroups = (product) =>
   }));
 
 const formatPrice = (price) =>
-  new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(price);
+  new Intl.NumberFormat("en-ET", { style: "currency", currency: "ETB" }).format(price);
 
 const chipBase =
   "flex items-center justify-center rounded-[5px] border transition-colors duration-200 cursor-pointer";
 const chipState = (selected) =>
   selected
-    ? "bg-charcoal border-charcoal text-ivory"
-    : "bg-ivory border-line text-charcoal hover:border-charcoal/40";
+    ? "bg-lavender-deep border-lavender-deep text-page"
+    : "bg-page border-line text-ink hover:border-lavender-deep";
 
 /* ---------------------------------------------------------
    Pieces
@@ -113,7 +113,7 @@ const OptionGroup = ({ group, selected, onSelect, variant }) => {
                 </button>
                 <span
                   aria-hidden="true"
-                  className={`rounded-[5px] ${isDesktop ? "h-u-45 w-u-51" : "h-11 w-11"}`}
+                  className={`rounded-[5px] border border-ink/15 ${isDesktop ? "h-u-45 w-u-51" : "h-11 w-11"}`}
                   style={{ backgroundColor: option.hex }}
                 />
                 {i < options.length - 1 && (
@@ -193,7 +193,7 @@ const ProductDetail = ({ product, category }) => {
   const contactButton = (className) => (
     <button
       type="button"
-      className={`w-full rounded-[3px] border border-sand-line bg-sand font-serif uppercase hover:opacity-80 transition-opacity duration-200 ${className}`}
+      className={`w-full rounded-[3px] border border-lavender-deep bg-lavender-deep font-serif uppercase text-page hover:bg-lavender-dark hover:border-lavender-dark transition-colors duration-200 ${className}`}
     >
       Contact for Order
     </button>
@@ -213,11 +213,9 @@ const ProductDetail = ({ product, category }) => {
           <SansDigits>{product.name}</SansDigits>
         </h1>
 
-        {product.price !== null && (
-          <p className={isDesktop ? "mt-4 text-u-22" : "mt-3 text-lg"}>
-            {formatPrice(product.price)}
-          </p>
-        )}
+        <p className={`font-light text-lavender-deep ${isDesktop ? "mt-u-16 text-u-22" : "mt-3 text-lg"}`}>
+          {isPriceOnRequest(product) ? "Price on request" : formatPrice(product.price)}
+        </p>
 
         <p
           className={
@@ -288,8 +286,8 @@ const ProductDetail = ({ product, category }) => {
                   onClick={() => scrollToSlide(i)}
                   aria-label={`Show image ${i + 1}`}
                   aria-current={activeImage === i}
-                  className={`h-2 w-2 rounded-full border border-charcoal transition-colors duration-200 ${
-                    activeImage === i ? "bg-charcoal" : "bg-transparent"
+                  className={`h-2 w-2 rounded-full border border-lavender-deep transition-colors duration-200 ${
+                    activeImage === i ? "bg-lavender-deep" : "bg-transparent"
                   }`}
                 />
               ))}
