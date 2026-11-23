@@ -205,7 +205,7 @@ const CollectionFeature = () => {
             className="text-center mb-16"
           >
             <h2 className="font-serif text-6xl md:text-7xl leading-tight tracking-wide">
-              THE MA
+              THE MA HAIR
             </h2>
             <h2 className="font-serif text-6xl md:text-7xl leading-tight tracking-wide mb-8">
               COLLECTION
@@ -244,7 +244,7 @@ const CollectionFeature = () => {
             className="text-left ml-10 mb-12"
           >
             <h2 className="font-serif text-8xl leading-tight tracking-wide">
-              THE MA
+              THE MA HAIR
             </h2>
             <h2 className="font-serif text-8xl leading-tight tracking-wide ml-30">
               COLLECTION

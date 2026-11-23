@@ -47,6 +47,7 @@
   --color-lavender: #8b87b8;        /* brand lavender: logo, diamonds, accents */
   --color-lavender-deep: #5f5a8f;   /* links and buttons (white text on it) */
   --color-lavender-dark: #4d4878;   /* hover */
+  --color-champagne: #c8a96a;       /* nav diamonds only (decorative) */
   --color-night: #36324f;           /* deep lavender footer */
   --font-sans: var(--font-helvetica);
   --font-serif: var(--font-rhiffiral);

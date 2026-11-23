@@ -156,7 +156,7 @@ const Navigation = () => {
               <Link href={leftLinks[0].href} className={desktopLinkClass}>
                 {leftLinks[0].label}
               </Link>
-              <Diamond size={8.5} weight="fill" className="ml-u-60 text-lavender" aria-hidden="true" />
+              <Diamond size={8.5} weight="fill" className="ml-u-60 text-champagne" aria-hidden="true" />
               <Link href={leftLinks[1].href} className={`ml-u-57 ${desktopLinkClass}`}>
                 {leftLinks[1].label}
               </Link>
@@ -172,7 +172,7 @@ const Navigation = () => {
               {rightLinks.map((link, i) => (
                 <span key={link.href} className="flex items-center">
                   {i > 0 && (
-                    <Diamond size={8.5} weight="fill" className="ml-u-58 text-lavender" aria-hidden="true" />
+                    <Diamond size={8.5} weight="fill" className="ml-u-58 text-champagne" aria-hidden="true" />
                   )}
                   <Link href={link.href} className={`${i > 0 ? "ml-u-58" : ""} ${desktopLinkClass}`}>
                     {link.label}

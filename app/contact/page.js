@@ -48,7 +48,7 @@ const ContactOptions = ({ desktop }) => {
       {hasChat && (
         <div>
           <h2 className={labelClass}>Order & enquiries</h2>
-          <div className={`mt-6 grid gap-3 ${contactLinks.telegram && contactLinks.whatsapp ? "sm:grid-cols-2" : ""}`}>
+          <div className="mt-6 grid gap-3">
             {contactLinks.telegram && (
               <a href={contactLinks.telegram} target="_blank" rel="noopener noreferrer" className={`${button} border border-lavender-deep bg-lavender-deep text-page hover:border-lavender-dark hover:bg-lavender-dark`}>
                 <TelegramLogo size={24} weight="light" aria-hidden="true" />
@@ -112,10 +112,6 @@ const ContactOptions = ({ desktop }) => {
           </div>
         </div>
       )}
-
-      <p className={`font-serif uppercase ${desktop ? "text-u-22" : "text-lg"}`}>
-        In store — {business.locationShort}
-      </p>
     </div>
   );
 };
