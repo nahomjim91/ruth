@@ -9,10 +9,10 @@ import {
   fadeOnly,
 } from "@/lib/motion-variants";
 
-const PORTRAIT_SRC = "/images/models/curly-portrait.png";
-const PORTRAIT_ALT = "Portrait of a model with voluminous, natural curly human hair";
-const PRODUCT_SRC = "/images/products/deep-curls-product.png";
-const PRODUCT_ALT = "Ma Hair deep curls human hair, shown in its packaging";
+const PORTRAIT_SRC = "/images/products/kinky-curly-lace-front-wig-model-2.jpg";
+const PORTRAIT_ALT = "Portrait of a model with voluminous, natural kinky curly human hair";
+const PRODUCT_SRC = "/images/products/deep-wave-raw-hair-bundle-product.jpg";
+const PRODUCT_ALT = "Three Ma Hair deep wave raw hair bundles";
 
 const ctaClass =
   "inline-block text-sm tracking-[0.25em] font-light uppercase text-lavender-deep hover:text-lavender-dark transition-colors duration-200";

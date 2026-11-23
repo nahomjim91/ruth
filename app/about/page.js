@@ -49,13 +49,13 @@ const STANDARDS = [
 
 // PLACEHOLDER images: model stand-ins until the store's own photos arrive
 const PORTRAIT = {
-  src: "/images/models/soft-waves-portrait.png",
-  alt: "Model wearing soft, loose waves in luxury human hair",
+  src: "/images/products/body-wave-lace-front-wig-model-2.jpg",
+  alt: "Portrait of a model with long, soft body wave human hair",
 };
 const MOSAIC = [
-  { src: "/images/models/curly-portrait.png", alt: "Model wearing voluminous curly human hair" },
-  { src: "/images/models/straight-hair-model.png", alt: "Model wearing a sleek straight human hair unit" },
-  { src: "/images/models/wavy-hair-model.png", alt: "Model wearing soft body wave human hair" },
+  { src: "/images/products/water-wave-closure-wig-model-2.jpg", alt: "Model smiling, wearing water wave human hair" },
+  { src: "/images/products/straight-full-lace-wig-model-2.jpg", alt: "Model wearing a sleek straight human hair unit" },
+  { src: "/images/products/loose-wave-glueless-wig-model-2.jpg", alt: "Model wearing soft, loose wave human hair" },
 ];
 
 /* ---------------------------------------------------------
